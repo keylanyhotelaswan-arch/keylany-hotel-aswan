@@ -84,7 +84,7 @@ export function VideoHeroSection({
             ];
 
   return (
-    <section className="relative min-h-[90vh] flex flex-col justify-between overflow-hidden bg-navy-950 text-white">
+    <section className="relative min-h-[84vh] flex flex-col justify-between overflow-hidden bg-navy-950 text-white">
       {/* Fallback Reception Photography Poster (under video) */}
       <img
         src="/images/uploads/reception/1795735577521-54e799de.jpeg"
@@ -117,8 +117,8 @@ export function VideoHeroSection({
       />
 
       {/* Centerpiece Hero Copy + Oversized CTA + Glassmorphic Booking Bar */}
-      <div className="container-hotel relative z-10 flex flex-1 flex-col justify-center gap-7 py-10 sm:py-14 lg:py-16">
-        <div className="mx-auto max-w-4xl text-center space-y-5">
+      <div className="container-hotel relative z-10 flex flex-1 flex-col justify-center gap-5 py-6 sm:py-8 lg:py-10">
+        <div className="mx-auto max-w-4xl text-center space-y-4">
           <span className="inline-flex items-center gap-2 rounded-full border border-gold-300/60 bg-black/40 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-gold-300 backdrop-blur-sm">
             <MapPin className="h-3.5 w-3.5 text-gold-400 shrink-0" />
             {eyebrow}

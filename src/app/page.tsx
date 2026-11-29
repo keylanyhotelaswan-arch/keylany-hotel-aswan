@@ -220,9 +220,9 @@ export default async function HomePage({
         t={t}
         profile={profile}
         rooms={rooms}
-        eyebrow={pickLocalized(cms.heroEyebrow, locale, t.hero.eyebrow)}
-        title={pickLocalized(cms.heroTitle, locale, t.hero.title)}
-        subtitle={pickLocalized(cms.heroSubtitle, locale, t.hero.subtitle)}
+        eyebrow={cms.heroEyebrow?.[locale] || t.hero.eyebrow}
+        title={cms.heroTitle?.[locale] || t.hero.title}
+        subtitle={cms.heroSubtitle?.[locale] || t.hero.subtitle}
       />
 
       {/* Unified Journey Anchor Navigation Strip */}
