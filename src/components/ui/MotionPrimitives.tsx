@@ -55,8 +55,8 @@ export function ScrollReveal({
 }
 
 /**
- * Displays authentic, unaltered hotel photography with a crisp lazy-loading skeleton
- * and zero artificial color filters or distortions.
+ * Displays authentic, unaltered hotel photography with zero artificial filters
+ * or distortions and never leaves SSR/cached images hidden behind skeletons.
  */
 export function AuthenticHotelImage({
   src,
@@ -71,28 +71,37 @@ export function AuthenticHotelImage({
   zoomOnHover?: boolean;
   priority?: boolean;
 }) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src]);
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-sand-100">
       {!loaded && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 animate-pulse bg-gradient-to-br from-sand-100 via-sand-200/70 to-sand-100"
+          className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-br from-sand-100 via-sand-200/70 to-sand-100"
         />
       )}
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}
-        className={`h-full w-full object-cover ${
+        className={`relative z-[1] h-full w-full object-cover ${
           zoomOnHover
             ? "transition-transform duration-500 ease-out group-hover:scale-105"
-            : "transition-opacity duration-300"
-        } ${loaded ? "opacity-100" : "opacity-0"} ${className}`}
+            : ""
+        } ${className}`}
       />
     </div>
   );

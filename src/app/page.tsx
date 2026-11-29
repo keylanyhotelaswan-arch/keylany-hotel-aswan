@@ -105,12 +105,12 @@ export default async function HomePage({
       )}
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy-900 text-white">
-        <div className="container-hotel grid gap-10 py-16 lg:grid-cols-12 lg:items-center lg:py-24">
+        <div className="container-hotel grid gap-8 py-8 lg:grid-cols-12 lg:items-center lg:py-12">
           <div className="space-y-6 lg:col-span-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-navy-800/80 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold-300">
               {pickLocalized(cms.heroEyebrow, locale, t.hero.eyebrow)}
             </span>
-            <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
               {pickLocalized(cms.heroTitle, locale, t.hero.title)}
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-sand-200/90 sm:text-lg">

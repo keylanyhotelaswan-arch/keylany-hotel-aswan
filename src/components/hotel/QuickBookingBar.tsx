@@ -78,33 +78,33 @@ export function QuickBookingBar({
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <label className="mb-1 flex items-center gap-1 text-[11px] font-bold text-navy-900">
-              <CalendarDays className="h-3.5 w-3.5 text-gold-600" />
+              <CalendarDays className="h-3.5 w-3.5 text-gold-600 shrink-0" />
               {isAr ? "تاريخ الوصول" : "Check-in"}
             </label>
             <input
               type="date"
               value={arrival}
               onChange={(e) => setArrival(e.target.value)}
-              className="input-hotel !py-2 !text-xs"
+              className="input-hotel min-w-0 !py-2 !text-xs"
             />
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <label className="mb-1 flex items-center gap-1 text-[11px] font-bold text-navy-900">
-              <CalendarDays className="h-3.5 w-3.5 text-gold-600" />
+              <CalendarDays className="h-3.5 w-3.5 text-gold-600 shrink-0" />
               {isAr ? "تاريخ المغادرة" : "Check-out"}
             </label>
             <input
               type="date"
               value={departure}
               onChange={(e) => setDeparture(e.target.value)}
-              className="input-hotel !py-2 !text-xs"
+              className="input-hotel min-w-0 !py-2 !text-xs"
             />
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <label className="mb-1 block text-[11px] font-bold text-navy-900">
               {isAr ? "نوع الغرفة" : "Room Type"}
             </label>
@@ -117,7 +117,7 @@ export function QuickBookingBar({
                   setGuests(next.maxOccupancy);
                 }
               }}
-              className="input-hotel !py-2 !text-xs"
+              className="input-hotel min-w-0 max-w-full truncate !py-2 !text-xs"
             >
               {rooms.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -127,15 +127,15 @@ export function QuickBookingBar({
             </select>
           </div>
 
-          <div className="lg:col-span-1">
+          <div className="min-w-0 lg:col-span-1">
             <label className="mb-1 flex items-center gap-1 text-[11px] font-bold text-navy-900">
-              <Users className="h-3.5 w-3.5 text-gold-600" />
+              <Users className="h-3.5 w-3.5 text-gold-600 shrink-0" />
               {isAr ? "الأفراد" : "Guests"}
             </label>
             <select
               value={clampedGuests}
               onChange={(e) => setGuests(Number(e.target.value))}
-              className="input-hotel !py-2 !text-xs"
+              className="input-hotel min-w-0 !py-2 !text-xs"
             >
               {Array.from({ length: maxGuests }, (_, i) => i + 1).map((n) => (
                 <option key={n} value={n}>
@@ -145,7 +145,7 @@ export function QuickBookingBar({
             </select>
           </div>
 
-          <div className="lg:col-span-2 flex gap-2">
+          <div className="min-w-0 lg:col-span-2 flex gap-2">
             <Link
               href={bookingHref}
               className="btn-gold w-full !py-2.5 !px-3 !text-xs font-bold shadow-md"

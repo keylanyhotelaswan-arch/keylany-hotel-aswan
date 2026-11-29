@@ -124,7 +124,7 @@ export default async function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         />
       </head>
-      <body className="min-h-screen flex flex-col font-sans bg-sand-50 text-charcoal-900">
+      <body className="min-h-screen flex flex-col font-sans bg-sand-50 text-charcoal-900 pb-16 md:pb-0">
         {hasGa4 && (
           <>
             <Script
