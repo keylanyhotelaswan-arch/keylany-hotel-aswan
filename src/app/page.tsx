@@ -41,6 +41,8 @@ import {
   getTranslations,
 } from "@/features/localization/server";
 import { getUiCopy } from "@/features/localization/ui-copy";
+import { isLargeBedRoom } from "@/features/pricing/calculator";
+import { getLargeBedUiText } from "@/features/pricing/large-bed-copy";
 import { formatRoomCapacityLabel } from "@/features/rooms/capacity-display";
 import { listRooms } from "@/features/rooms/service";
 import { getCurrentStaff } from "@/lib/auth";
@@ -251,17 +253,24 @@ export default async function HomePage({
                         </span>
                       </div>
 
-                      <div className="mt-4 flex items-center justify-between rounded-xl border border-gold-200 bg-gold-50/70 px-3.5 py-2 text-xs">
-                        <span className="font-semibold text-navy-900">
-                          {roomCta.directRatePerNight}
-                        </span>
-                        <div className="flex items-center gap-1.5 font-bold text-navy-900" dir="ltr">
-                          <span>{formatMoney(room.defaultPriceEgp, "EGP", locale)}</span>
-                          <span className="text-slate-400">|</span>
-                          <span className="text-gold-700">
-                            {formatMoney(room.defaultPriceUsd, "USD", locale)}
+                      <div className="mt-4 rounded-xl border border-gold-200 bg-gold-50/70 px-3.5 py-2 text-xs space-y-1">
+                        <div className="flex items-center justify-between">
+                          <span className="font-semibold text-navy-900">
+                            {roomCta.directRatePerNight}
                           </span>
+                          <div className="flex items-center gap-1.5 font-bold text-navy-900" dir="ltr">
+                            <span>{formatMoney(room.defaultPriceEgp, "EGP", locale)}</span>
+                            <span className="text-slate-400">|</span>
+                            <span className="text-gold-700">
+                              {formatMoney(room.defaultPriceUsd, "USD", locale)}
+                            </span>
+                          </div>
                         </div>
+                        {isLargeBedRoom(room) && (
+                          <div className="text-[11px] font-semibold text-gold-800 border-t border-gold-200/70 pt-1">
+                            {getLargeBedUiText(locale).dualRateCardHint}
+                          </div>
+                        )}
                       </div>
 
                       <div className="mt-4 grid grid-cols-2 gap-2">

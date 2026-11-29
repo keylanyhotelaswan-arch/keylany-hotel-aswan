@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { getRoomAvailabilityRange } from "@/features/availability/service";
-import { calculateStayPrice } from "@/features/pricing/calculator";
+import { calculateStayPrice, isLargeBedRoom } from "@/features/pricing/calculator";
 import { listPricingSeasons } from "@/features/pricing/service";
-import { getRoomById } from "@/features/rooms/service";
+import { getRoomById, listRooms } from "@/features/rooms/service";
 import { jsonError, jsonOk } from "@/lib/api-utils";
 import { getDb } from "@/lib/db";
 
@@ -12,6 +12,8 @@ const schema = z.object({
   arrivalDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   departureDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   roomsCount: z.number().int().min(1).max(20).default(1),
+  adults: z.number().int().min(1).max(40).optional().default(1),
+  children: z.number().int().min(0).max(20).optional().default(0),
 });
 
 export async function POST(request: Request) {
@@ -29,14 +31,21 @@ export async function POST(request: Request) {
         400
       );
     }
-    const seasons = await listPricingSeasons(true);
+    const [seasons, allRooms] = await Promise.all([
+      listPricingSeasons(true),
+      isLargeBedRoom(room) ? listRooms(false) : Promise.resolve([]),
+    ]);
+    const doubleRoom =
+      allRooms.find((r) => r.id === "room_double" || r.slug === "double-room") ?? null;
     const calculation = calculateStayPrice({
       room,
+      doubleRoom,
       seasons,
       nationality: input.nationalityCategory,
       arrivalDate: input.arrivalDate,
       departureDate: input.departureDate,
       roomsCount: input.roomsCount,
+      guestsCount: input.adults + input.children,
     });
     const avail = await getRoomAvailabilityRange(
       room.id,

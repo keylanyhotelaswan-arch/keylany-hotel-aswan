@@ -7,7 +7,9 @@ import {
   CheckCircle2,
   HeartHandshake,
   MessageCircle,
+  Moon,
   ShieldCheck,
+  Sparkles,
   Users,
 } from "lucide-react";
 import { NationalitySelector } from "@/components/hotel/NationalitySelector";
@@ -18,25 +20,32 @@ import {
   pickLocalized,
   type TranslationBundle,
 } from "@/features/localization/dictionary";
+import { calculateStayPrice, isLargeBedRoom } from "@/features/pricing/calculator";
+import {
+  addDaysIso,
+  computeStayNightsCount,
+  getLargeBedUiText,
+  getTodayIso,
+} from "@/features/pricing/large-bed-copy";
 import type {
   BookingRequest,
   Locale,
   PriceCalculationResult,
+  PricingSeason,
   RoomType,
 } from "@/types/hotel";
 
 function getInitialDates(initArrival?: string, initDeparture?: string) {
-  const now = new Date();
-  const arr =
-    initArrival || new Date(now.getTime() + 86_400_000).toISOString().slice(0, 10);
-  const dep =
-    initDeparture ||
-    new Date(now.getTime() + 3 * 86_400_000).toISOString().slice(0, 10);
-  return { arr, dep };
+  const today = getTodayIso();
+  const arr = initArrival || addDaysIso(today, 1);
+  const rawDep = initDeparture || addDaysIso(arr, 2);
+  const dep = rawDep <= arr ? addDaysIso(arr, 1) : rawDep;
+  return { today, arr, dep };
 }
 
 export function BookingFormClient({
   rooms,
+  seasons = [],
   locale,
   t,
   initialRoomId,
@@ -45,6 +54,7 @@ export function BookingFormClient({
   initialAdults,
 }: {
   rooms: RoomType[];
+  seasons?: PricingSeason[];
   locale: Locale;
   t: TranslationBundle;
   initialRoomId?: string;
@@ -99,12 +109,48 @@ export function BookingFormClient({
   } | null>(null);
 
   const rulesText = BOOKING_RULES_I18N[locale] ?? BOOKING_RULES_I18N.en;
+  const lbText = getLargeBedUiText(locale);
   const selectedRoom = rooms.find((r) => r.id === roomTypeId);
+  const doubleRoom =
+    rooms.find((r) => r.id === "room_double" || r.slug === "double-room") ?? null;
   const maxGuestsAllowed = selectedRoom
     ? selectedRoom.maxOccupancy * roomsCount
     : 30;
   const maxRoomsAllowed = selectedRoom ? selectedRoom.physicalInventory : 10;
   const totalGuests = adults + children;
+  const nightsCount = computeStayNightsCount(arrivalDate, departureDate);
+  const minDepartureDate = addDaysIso(arrivalDate, 1);
+
+  const instantCalculation = useMemo<PriceCalculationResult | null>(() => {
+    if (!nationality || !selectedRoom || !arrivalDate || !departureDate) {
+      return null;
+    }
+    try {
+      return calculateStayPrice({
+        room: selectedRoom,
+        doubleRoom,
+        seasons,
+        nationality,
+        arrivalDate,
+        departureDate,
+        roomsCount,
+        guestsCount: totalGuests,
+      });
+    } catch {
+      return null;
+    }
+  }, [
+    nationality,
+    selectedRoom,
+    doubleRoom,
+    seasons,
+    arrivalDate,
+    departureDate,
+    roomsCount,
+    totalGuests,
+  ]);
+
+  const activeCalculation = calculation ?? instantCalculation;
   const occupancyExceeded = selectedRoom ? totalGuests > maxGuestsAllowed : false;
   const isCoupleSingleRoomCase = Boolean(
     selectedRoom?.allowCoupleSharedBed && totalGuests > roomsCount
@@ -117,6 +163,23 @@ export function BookingFormClient({
   const insufficientAvailability = Boolean(
     availabilityInfo && availabilityInfo.minAvailable < roomsCount
   );
+
+  function handleArrivalChange(nextArrival: string) {
+    if (!nextArrival) return;
+    setArrivalDate(nextArrival);
+    if (departureDate <= nextArrival) {
+      setDepartureDate(addDaysIso(nextArrival, 1));
+    }
+  }
+
+  function handleDepartureChange(nextDeparture: string) {
+    if (!nextDeparture) return;
+    if (nextDeparture <= arrivalDate) {
+      setDepartureDate(addDaysIso(arrivalDate, 1));
+    } else {
+      setDepartureDate(nextDeparture);
+    }
+  }
 
   function handleRoomChange(nextRoomId: string) {
     setRoomTypeId(nextRoomId);
@@ -155,6 +218,8 @@ export function BookingFormClient({
         arrivalDate,
         departureDate,
         roomsCount,
+        adults,
+        children,
       }),
     })
       .then(async (res) => {
@@ -181,7 +246,16 @@ export function BookingFormClient({
     return () => {
       cancelled = true;
     };
-  }, [nationality, roomTypeId, arrivalDate, departureDate, roomsCount, t]);
+  }, [
+    nationality,
+    roomTypeId,
+    arrivalDate,
+    departureDate,
+    roomsCount,
+    adults,
+    children,
+    t,
+  ]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -343,34 +417,48 @@ export function BookingFormClient({
           <NationalitySelector t={t} compact />
         </div>
 
-        <div className="card-hotel p-6 space-y-4">
-          <h2 className="font-serif text-xl font-semibold text-navy-900">
-            {t.booking.stepStay}
-          </h2>
+        <div className="card-hotel p-6 space-y-4 border-gold-300/60 shadow-[0_12px_36px_-14px_rgba(15,41,66,0.16)]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-serif text-xl font-semibold text-navy-900">
+              {t.booking.stepStay}
+            </h2>
+            <span
+              data-testid="booking-nights-pill"
+              className="inline-flex items-center gap-1.5 rounded-full border border-gold-300 bg-gold-50 px-3 py-1 text-xs font-extrabold text-navy-900"
+            >
+              <Moon className="h-3.5 w-3.5 text-gold-600" />
+              <span>
+                {nightsCount}{" "}
+                {nightsCount === 1 ? lbText.nightSingle : lbText.nightsPlural}
+              </span>
+            </span>
+          </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-navy-900">
+            <div className="rounded-2xl border border-sand-200 bg-sand-50/70 p-3 transition focus-within:border-gold-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-gold-300/35">
+              <label className="mb-1 block text-xs font-semibold text-navy-900">
                 {t.booking.arrivalDate}
               </label>
               <input
                 type="date"
                 required
+                min={initialDates.today}
                 value={arrivalDate}
-                onChange={(e) => setArrivalDate(e.target.value)}
-                className="input-hotel"
+                onChange={(e) => handleArrivalChange(e.target.value)}
+                className="w-full bg-transparent text-sm font-bold text-navy-900 focus:outline-none"
               />
             </div>
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-navy-900">
+            <div className="rounded-2xl border border-sand-200 bg-sand-50/70 p-3 transition focus-within:border-gold-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-gold-300/35">
+              <label className="mb-1 block text-xs font-semibold text-navy-900">
                 {t.booking.departureDate}
               </label>
               <input
                 type="date"
                 required
+                min={minDepartureDate}
                 value={departureDate}
-                onChange={(e) => setDepartureDate(e.target.value)}
-                className="input-hotel"
+                onChange={(e) => handleDepartureChange(e.target.value)}
+                className="w-full bg-transparent text-sm font-bold text-navy-900 focus:outline-none"
               />
             </div>
           </div>
@@ -675,33 +763,49 @@ export function BookingFormClient({
             <div className="rounded-xl border border-dashed border-gold-300 bg-gold-50/60 p-4 text-sm text-gold-800">
               {t.nationality.selectToReveal}
             </div>
-          ) : calculating ? (
-            <p className="text-sm text-slate-500">{t.common.loading}</p>
           ) : calcError ? (
             <div className="rounded-xl bg-rose-50 p-4 text-sm text-rose-700">
               {calcError}
             </div>
-          ) : calculation ? (
+          ) : activeCalculation ? (
             <div className="space-y-4">
+              {selectedRoom && isLargeBedRoom(selectedRoom) && (
+                <div
+                  data-testid="booking-dynamic-pricing-banner"
+                  className="flex items-start gap-2 rounded-xl border border-gold-300 bg-gold-50 px-3.5 py-2.5 text-xs font-semibold text-navy-900"
+                >
+                  <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
+                  <span>
+                    {activeCalculation.pricingRuleApplied ===
+                    "large_bed_2_guests_double_rate"
+                      ? lbText.doubleGuestRateApplied
+                      : lbText.singleGuestRateApplied}
+                  </span>
+                </div>
+              )}
+
               <div className="grid grid-cols-2 gap-3 rounded-xl bg-sand-50 p-4 text-sm">
                 <div>
                   <div className="text-xs text-slate-500">{t.booking.nightsLabel}</div>
                   <div className="font-semibold text-navy-900">
-                    {calculation.nights}
+                    {activeCalculation.nights}
                   </div>
                 </div>
                 <div>
                   <div className="text-xs text-slate-500">{t.booking.roomsCount}</div>
                   <div className="font-semibold text-navy-900">
-                    {calculation.roomsCount}
+                    {activeCalculation.roomsCount}
                   </div>
                 </div>
                 <div>
                   <div className="text-xs text-slate-500">{t.booking.avgPerNight}</div>
-                  <div className="font-semibold text-navy-900">
+                  <div
+                    data-testid="booking-avg-nightly"
+                    className="font-semibold text-navy-900"
+                  >
                     {formatMoney(
-                      calculation.averageNightlyRate,
-                      calculation.currency,
+                      activeCalculation.averageNightlyRate,
+                      activeCalculation.currency,
                       locale
                     )}
                   </div>
@@ -711,7 +815,7 @@ export function BookingFormClient({
                     {t.booking.currencyLabel}
                   </div>
                   <div className="font-semibold text-navy-900">
-                    {calculation.currency}
+                    {activeCalculation.currency}
                   </div>
                 </div>
               </div>
@@ -721,7 +825,7 @@ export function BookingFormClient({
                   {t.booking.nightlyBreakdown}
                 </h3>
                 <div className="max-h-52 space-y-1.5 overflow-y-auto pr-1">
-                  {calculation.nightlyRates.map((n) => (
+                  {activeCalculation.nightlyRates.map((n) => (
                     <div
                       key={n.date}
                       className="flex items-center justify-between rounded-lg border border-sand-200 px-3 py-2 text-xs"
@@ -746,14 +850,15 @@ export function BookingFormClient({
                 <div className="flex items-baseline justify-between">
                   <span className="text-sm font-semibold text-navy-900">
                     {t.booking.estimatedTotal}
+                    {calculating ? ` (${t.common.loading})` : ""}
                   </span>
                   <span
                     data-testid="booking-estimated-total"
                     className="text-2xl font-bold text-navy-900"
                   >
                     {formatMoney(
-                      calculation.estimatedTotal,
-                      calculation.currency,
+                      activeCalculation.estimatedTotal,
+                      activeCalculation.currency,
                       locale
                     )}
                   </span>

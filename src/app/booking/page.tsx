@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BookingFormClient } from "@/components/hotel/BookingFormClient";
 import { SectionHeading } from "@/components/ui/primitives";
 import { getServerLocale, getTranslations } from "@/features/localization/server";
+import { listPricingSeasons } from "@/features/pricing/service";
 import { listRooms } from "@/features/rooms/service";
 
 export const metadata: Metadata = {
@@ -20,9 +21,10 @@ export default async function BookingPage({
     adults?: string;
   }>;
 }) {
-  const [locale, rooms, params] = await Promise.all([
+  const [locale, rooms, seasons, params] = await Promise.all([
     getServerLocale(),
     listRooms(true),
+    listPricingSeasons(true),
     searchParams,
   ]);
   const t = getTranslations(locale);
@@ -40,6 +42,7 @@ export default async function BookingPage({
 
         <BookingFormClient
           rooms={rooms}
+          seasons={seasons}
           locale={locale}
           t={t}
           initialRoomId={params.room}

@@ -5,9 +5,9 @@ import {
   buildWhatsAppUrl,
 } from "@/features/booking/whatsapp";
 import { pickLocalized } from "@/features/localization/dictionary";
-import { calculateStayPrice } from "@/features/pricing/calculator";
+import { calculateStayPrice, isLargeBedRoom } from "@/features/pricing/calculator";
 import { listPricingSeasons } from "@/features/pricing/service";
-import { getRoomById } from "@/features/rooms/service";
+import { getRoomById, listRooms } from "@/features/rooms/service";
 import { recordAuditLog } from "@/lib/audit";
 import { getDb } from "@/lib/db";
 import type {
@@ -159,15 +159,22 @@ export async function createBookingRequest(input: {
     }
   }
 
-  const seasons = await listPricingSeasons(true);
+  const [seasons, allRooms] = await Promise.all([
+    listPricingSeasons(true),
+    isLargeBedRoom(room) ? listRooms(false) : Promise.resolve([]),
+  ]);
+  const doubleRoom =
+    allRooms.find((r) => r.id === "room_double" || r.slug === "double-room") ?? null;
   // Authoritative server-side pricing calculation (never trusts browser prices)
   const calc = calculateStayPrice({
     room,
+    doubleRoom,
     seasons,
     nationality: input.nationalityCategory,
     arrivalDate: input.arrivalDate,
     departureDate: input.departureDate,
     roomsCount: input.roomsCount,
+    guestsCount: totalGuests,
   });
 
   const db = await getDb();

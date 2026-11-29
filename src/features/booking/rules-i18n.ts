@@ -21,16 +21,16 @@ export const BOOKING_RULES_I18N: Record<Locale, BookingRulesMessages> = {
     availableForDates: "متاح في هذه التواريخ:",
     unavailableForDates:
       "لا توجد غرف متاحة من هذا النوع في التواريخ المختارة (تداخل حجز أو صيانة).",
-    coupleRuleTitle: "شرط الغرفة السنجل لـ 2 أفراد",
+    coupleRuleTitle: "شرط غرفة لارج بيد لـ 2 أفراد",
     coupleRuleDesc:
-      "الغرفة السنجل مناسبة لفرد واحد، ويمكن حجزها لفردين فقط إذا كانا زوجاً وزوجته ويشتركان في سرير واحد. لا يُسمح بحجزها لفردين غير زوجين.",
+      "غرفة لارج بيد تناسب فرداً واحداً بـ 900 ج.م، ويمكن حجزها لفردين (زوج وزوجته على سرير واحد) ليُحتسب السعر تلقائياً بسعر الغرفة الدبل. لا يُسمح بها لغير الزوجين.",
     coupleRuleCheckbox:
-      "أؤكد أن النزيلين زوج وزوجته ويشتركان في سرير واحد داخل الغرفة السنجل",
+      "أؤكد أن النزيلين زوج وزوجته ويشتركان في سرير واحد داخل غرفة لارج بيد",
     coupleRuleRequiredError:
-      "لحجز الغرفة السنجل لفردين، يجب تأكيد أنهما زوج وزوجته على سرير واحد. غير الزوجين يرجى اختيار غرفة دبل.",
+      "لحجز غرفة لارج بيد لفردين، يجب تأكيد أنهما زوج وزوجته على سرير واحد. غير الزوجين يرجى اختيار غرفة دبل.",
     coupleNoChildrenError:
-      "الغرفة السنجل تستوعب بحد أقصى بالغين (زوج وزوجته) بدون أطفال إضافيين.",
-    singleRoomCoupleTag: "1 فرد (أو زوج وزوجته على سرير واحد)",
+      "غرفة لارج بيد تستوعب بحد أقصى بالغين (زوج وزوجته) بدون أطفال إضافيين.",
+    singleRoomCoupleTag: "فرد 1 (900 ج.م) أو زوجين (سعر الدبل)",
     exclusiveSingleUnitTag: "متوفر وحدة واحدة فقط بالفندق",
   },
   en: {
@@ -39,16 +39,16 @@ export const BOOKING_RULES_I18N: Record<Locale, BookingRulesMessages> = {
     availableForDates: "Available for selected dates:",
     unavailableForDates:
       "No units of this room type are available for the selected dates (overlapping booking or block).",
-    coupleRuleTitle: "Single Room 2-Guest Condition",
+    coupleRuleTitle: "Large Bed Room 2-Guest Policy",
     coupleRuleDesc:
-      "The Single Room accommodates 1 guest, or 2 guests ONLY if they are a married couple sharing one bed. Two non-couple guests cannot book a Single Room.",
+      "The Large Bed Room accommodates 1 guest at 900 EGP/night, or 2 guests (married couple sharing one bed) automatically matched to the Double Room rate. Two non-couple guests must book a Double Room.",
     coupleRuleCheckbox:
-      "I confirm the 2 guests are a married couple sharing one bed in this Single Room",
+      "I confirm the 2 guests are a married couple sharing one bed in this Large Bed Room",
     coupleRuleRequiredError:
-      "Single Room for 2 guests requires confirming they are a married couple sharing one bed. Otherwise please select a Double Room.",
+      "Large Bed Room for 2 guests requires confirming they are a married couple sharing one bed. Otherwise please select a Double Room.",
     coupleNoChildrenError:
-      "Single Room accommodates at most 2 adults (married couple) with no extra children.",
-    singleRoomCoupleTag: "1 Guest (or married couple sharing 1 bed)",
+      "Large Bed Room accommodates at most 2 adults (married couple) with no extra children.",
+    singleRoomCoupleTag: "1 Guest (900 EGP) or Married Couple (Double Rate)",
     exclusiveSingleUnitTag: "Only 1 unit in the hotel",
   },
   it: {

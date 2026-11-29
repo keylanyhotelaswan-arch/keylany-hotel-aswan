@@ -121,6 +121,63 @@ describe("Dual-Nationality & Seasonal Pricing Engine", () => {
     expect(res.estimatedTotal).toBe(180);
   });
 
+  it("applies dynamic Large Bed pricing: 900 EGP for 1 guest and Double Room rate for 2 guests", () => {
+    const largeBedRoom: RoomType = {
+      ...doubleRoom,
+      id: "room_single",
+      slug: "single-room",
+      physicalInventory: 5,
+      maxAdults: 2,
+      maxChildren: 0,
+      maxOccupancy: 2,
+      allowCoupleSharedBed: true,
+      defaultPriceEgp: 900,
+      defaultPriceUsd: 25,
+    };
+
+    const oneGuestNov = calculateStayPrice({
+      room: largeBedRoom,
+      doubleRoom,
+      seasons,
+      nationality: "egyptian",
+      arrivalDate: "2026-11-10",
+      departureDate: "2026-11-12",
+      roomsCount: 1,
+      guestsCount: 1,
+    });
+    expect(oneGuestNov.pricingRuleApplied).toBe("large_bed_1_guest");
+    expect(oneGuestNov.averageNightlyRate).toBe(900);
+    expect(oneGuestNov.estimatedTotal).toBe(1800);
+
+    const twoGuestsNov = calculateStayPrice({
+      room: largeBedRoom,
+      doubleRoom,
+      seasons,
+      nationality: "egyptian",
+      arrivalDate: "2026-11-10",
+      departureDate: "2026-11-12",
+      roomsCount: 1,
+      guestsCount: 2,
+    });
+    expect(twoGuestsNov.pricingRuleApplied).toBe("large_bed_2_guests_double_rate");
+    expect(twoGuestsNov.averageNightlyRate).toBe(1000);
+    expect(twoGuestsNov.estimatedTotal).toBe(2000);
+
+    const twoGuestsFeb = calculateStayPrice({
+      room: largeBedRoom,
+      doubleRoom,
+      seasons,
+      nationality: "egyptian",
+      arrivalDate: "2027-02-14",
+      departureDate: "2027-02-16",
+      roomsCount: 1,
+      guestsCount: 2,
+    });
+    expect(twoGuestsFeb.pricingRuleApplied).toBe("large_bed_2_guests_double_rate");
+    expect(twoGuestsFeb.averageNightlyRate).toBe(1200);
+    expect(twoGuestsFeb.estimatedTotal).toBe(2400);
+  });
+
   it("rejects missing seasonal price instead of silently falling back", () => {
     const incompleteSeason: PricingSeason = {
       ...seasons[0],
@@ -622,7 +679,7 @@ describe("Website Health Center, Media Permissions & Visual CMS Versioning", () 
     const byId = Object.fromEntries(initialRooms.map((r) => [r.id, r]));
     expect(byId.room_single.physicalInventory).toBe(5);
     expect(byId.room_single.allowCoupleSharedBed).toBe(true);
-    expect(byId.room_single.names.ar).toContain("غرفة سنجل");
+    expect(byId.room_single.names.ar).toContain("غرفة لارج بيد");
     expect(byId.room_double.physicalInventory).toBe(9);
     expect(byId.room_triple.physicalInventory).toBe(7);
     expect(byId.room_quadruple.physicalInventory).toBe(2);

@@ -16,7 +16,8 @@ import {
   type TranslationBundle,
 } from "@/features/localization/dictionary";
 import { getUiCopy } from "@/features/localization/ui-copy";
-import { calculateStayPrice } from "@/features/pricing/calculator";
+import { calculateStayPrice, isLargeBedRoom } from "@/features/pricing/calculator";
+import { getLargeBedUiText } from "@/features/pricing/large-bed-copy";
 import { formatRoomCapacityLabel } from "@/features/rooms/capacity-display";
 import type { Locale, PricingSeason, RoomType } from "@/types/hotel";
 
@@ -204,17 +205,24 @@ export function RoomCatalogClient({
 
                   <div className="mt-auto pt-5 space-y-3">
                     {/* Transparent Dual-Currency Price Strip */}
-                    <div className="flex items-center justify-between rounded-xl border border-gold-200 bg-gold-50/70 px-3.5 py-2 text-xs">
-                      <span className="font-semibold text-navy-900">
-                        {roomCta.directRatePerNight}
-                      </span>
-                      <div className="flex items-center gap-1.5 font-bold text-navy-900" dir="ltr">
-                        <span>{formatMoney(room.defaultPriceEgp, "EGP", locale)}</span>
-                        <span className="text-slate-400">|</span>
-                        <span className="text-gold-700">
-                          {formatMoney(room.defaultPriceUsd, "USD", locale)}
+                    <div className="rounded-xl border border-gold-200 bg-gold-50/70 px-3.5 py-2 text-xs space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold text-navy-900">
+                          {roomCta.directRatePerNight}
                         </span>
+                        <div className="flex items-center gap-1.5 font-bold text-navy-900" dir="ltr">
+                          <span>{formatMoney(room.defaultPriceEgp, "EGP", locale)}</span>
+                          <span className="text-slate-400">|</span>
+                          <span className="text-gold-700">
+                            {formatMoney(room.defaultPriceUsd, "USD", locale)}
+                          </span>
+                        </div>
                       </div>
+                      {isLargeBedRoom(room) && (
+                        <div className="text-[11px] font-semibold text-gold-800 border-t border-gold-200/70 pt-1">
+                          {getLargeBedUiText(locale).dualRateCardHint}
+                        </div>
+                      )}
                     </div>
 
                     {!nationality ? (

@@ -193,7 +193,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     hero: {
       eyebrow: "وسط البلد • أسوان، مصر",
-      title: "ملاذك الهادئ في قلب أسوان.. حيث تلتقي أصالة الضيافة براحة الإقامة",
+      title: "أكثر من إقامة.. بداية حكاية في أسوان",
       subtitle:
         "استمتع بإقامة استثنائية في غرف مكيفة وعصرية بحمامات خاصة، مع خدمة استقبال تعمل على مدار 24 ساعة لراحتك، وعلى بُعد خطوات معدودة من كورنيش النيل، معالم وسط البلد، ومحطة قطار أسوان.",
       ctaPrimary: "احجز الآن",
@@ -375,7 +375,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     hero: {
       eyebrow: "Downtown • Aswan, Egypt",
-      title: "Your Serene Sanctuary in the Heart of Aswan.. Where Authentic Hospitality Meets Modern Comfort",
+      title: "More Than a Stay.. The Beginning of a Story in Aswan",
       subtitle:
         "Enjoy an exceptional stay in modern air-conditioned rooms with private bathrooms and 24-hour reception at your service, just steps from the Nile Corniche, downtown landmarks, and Aswan Railway Station.",
       ctaPrimary: "Book Now",

@@ -19,7 +19,7 @@ export const FR_TRANSLATIONS: TranslationBundle = {
   },
   hero: {
     eyebrow: "Centre-ville • Assouan, Égypte",
-    title: "Votre Havre de Paix au Cœur d'Assouan.. Où l'Hospitalité Authentique Rencontre le Confort",
+    title: "Plus qu'un Séjour.. Le Début d'une Histoire à Assouan",
     subtitle:
       "Profitez d'un séjour d'exception dans des chambres modernes climatisées avec salle de bain privative et réception 24h/24, à quelques pas de la Corniche du Nil, du centre-ville et de la gare d'Assouan.",
     ctaPrimary: "Réserver Maintenant",
@@ -202,7 +202,7 @@ export const DE_TRANSLATIONS: TranslationBundle = {
   },
   hero: {
     eyebrow: "Zentrum • Assuan, Ägypten",
-    title: "Ihre Ruhige Oase im Herzen von Assuan.. Wo Echte Gastfreundschaft auf Wohnkomfort Trifft",
+    title: "Mehr als ein Aufenthalt.. Der Beginn einer Geschichte in Assuan",
     subtitle:
       "Genießen Sie einen erstklassigen Aufenthalt in modernen klimatisierten Zimmern mit eigenem Bad, 24-Stunden-Rezeption und nur wenige Schritte von der Nil-Corniche, der Innenstadt und dem Bahnhof Assuan entfernt.",
     ctaPrimary: "Jetzt Buchen",
@@ -385,7 +385,7 @@ export const RU_TRANSLATIONS: TranslationBundle = {
   },
   hero: {
     eyebrow: "Центр • Асуан, Египет",
-    title: "Ваш Тихий Оазис в Сердце Асуана.. Где Искреннее Гостеприимство Встречается с Комфортом",
+    title: "Больше, чем Отдых.. Начало Вашей Истории в Асуане",
     subtitle:
       "Насладитесь уютным отдыхом в современных номерах с кондиционером и отдельной ванной комнатой, круглосуточной стойкой регистрации и шаговой доступностью до набережной Нила, центра города и вокзала Асуана.",
     ctaPrimary: "Забронировать Сейчас",
@@ -568,7 +568,7 @@ export const ZH_TRANSLATIONS: TranslationBundle = {
   },
   hero: {
     eyebrow: "市中心 • 埃及阿斯旺",
-    title: "阿斯旺市中心的静谧绿洲.. 纯正待客之道与现代舒适的完美融合",
+    title: "不止于下榻.. 开启您的阿斯旺诗意故事",
     subtitle:
       "下榻配备独立卫浴的现代空调客房，享受24小时贴心前台服务；步行数步即可抵达尼罗河滨海大道、阿斯旺市中心地标与火车站。",
     ctaPrimary: "立即预订",
@@ -750,7 +750,7 @@ export const JA_TRANSLATIONS: TranslationBundle = {
   },
   hero: {
     eyebrow: "ダウンタウン • エジプト・アスワン",
-    title: "アスワン中心部の穏やかな隠れ家.. 真心のおもてなしと快適な滞在が出会う場所",
+    title: "ただの滞在を超えて.. アスワンで始まる物語",
     subtitle:
       "専用バスルーム付きのモダンなエアコン完備客室と24時間対応のフロントで、ナイル川コーニッシュや市街地、アスワン駅から徒歩圏内の快適な滞在をお楽しみください。",
     ctaPrimary: "今すぐ予約",

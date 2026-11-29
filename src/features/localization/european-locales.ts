@@ -19,7 +19,7 @@ export const IT_TRANSLATIONS: TranslationBundle = {
   },
   hero: {
     eyebrow: "Centro • Assuan, Egitto",
-    title: "Il Tuo Rifugio Sereno nel Cuore di Assuan.. Dove l'Autentica Ospitalità Incontra il Comfort",
+    title: "Più di un Soggiorno.. L'Inizio di una Storia ad Assuan",
     subtitle:
       "Vivi un soggiorno eccezionale in camere moderne e climatizzate con bagno privato e reception aperta 24 ore su 24, a pochi passi dalla Corniche del Nilo, dal centro città e dalla stazione ferroviaria di Assuan.",
     ctaPrimary: "Prenota Ora",
@@ -202,7 +202,7 @@ export const ES_TRANSLATIONS: TranslationBundle = {
   },
   hero: {
     eyebrow: "Centro • Asuán, Egipto",
-    title: "Tu Refugio Sereno en el Corazón de Asuán.. Donde la Hospitalidad Auténtica Se Une al Confort",
+    title: "Más que una Estancia.. El Comienzo de una Historia en Asuán",
     subtitle:
       "Disfruta de una estancia excepcional en habitaciones modernas con aire acondicionado y baño privado, recepción 24 horas a tu servicio y a pocos pasos de la Corniche del Nilo, el centro y la estación de tren de Asuán.",
     ctaPrimary: "Reservar Ahora",

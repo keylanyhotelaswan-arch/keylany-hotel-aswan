@@ -96,7 +96,7 @@ export function VideoHeroSection({
               {eyebrow}
             </span>
 
-            <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold leading-snug tracking-tight text-white drop-shadow-md">
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold leading-[1.2] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)]">
               {title}
             </h1>
 
@@ -154,8 +154,8 @@ export function VideoHeroSection({
         </div>
       </section>
 
-      {/* Sleek Glassmorphic Quick-Booking Widget Anchored cleanly below Hero */}
-      <div className="container-hotel relative z-20 -mt-8 md:-mt-12 pb-6">
+      {/* Sleek Floating Luxury Glassmorphic Quick-Booking Widget Anchored cleanly below Hero */}
+      <div className="container-hotel relative z-20 -mt-10 md:-mt-16 pb-8">
         <div className="mx-auto max-w-6xl">
           <QuickBookingBar rooms={rooms} locale={locale} />
         </div>

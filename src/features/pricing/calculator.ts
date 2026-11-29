@@ -62,8 +62,15 @@ export function getCurrencyForNationality(
   return nationality === "egyptian" ? "EGP" : "USD";
 }
 
+export const LARGE_BED_SINGLE_GUEST_EGP = 900;
+
+export function isLargeBedRoom(room: Pick<RoomType, "id" | "slug" | "allowCoupleSharedBed">): boolean {
+  return Boolean(room.allowCoupleSharedBed || room.id === "room_single" || room.slug === "single-room");
+}
+
 export function calculateStayPrice(params: {
   room: RoomType;
+  doubleRoom?: RoomType | null;
   seasons: PricingSeason[];
   nationality: NationalityCategory;
   arrivalDate: string;
@@ -73,6 +80,7 @@ export function calculateStayPrice(params: {
 }): PriceCalculationResult {
   const {
     room,
+    doubleRoom,
     seasons,
     nationality,
     arrivalDate,
@@ -87,6 +95,18 @@ export function calculateStayPrice(params: {
 
   const currency = getCurrencyForNationality(nationality);
   const nights = enumerateStayNights(arrivalDate, departureDate);
+
+  // Dynamic Large Bed Room pricing:
+  // 1 guest/room -> 900 EGP/night (or room USD rate), 2 guests/room -> matched to Double Room price.
+  const guestsPerRoom = guestsCount && roomsCount > 0 ? guestsCount / roomsCount : 1;
+  const largeBedRoom = isLargeBedRoom(room);
+  const useDoubleRate = Boolean(largeBedRoom && guestsPerRoom > 1 && doubleRoom);
+  const effectivePricingRoom = useDoubleRate && doubleRoom ? doubleRoom : room;
+  const pricingRuleApplied: PriceCalculationResult["pricingRuleApplied"] = largeBedRoom
+    ? useDoubleRate
+      ? "large_bed_2_guests_double_rate"
+      : "large_bed_1_guest"
+    : undefined;
 
   // Active seasons ordered by highest priority first, then narrowest date range
   const activeSeasons = seasons
@@ -106,12 +126,22 @@ export function calculateStayPrice(params: {
     );
 
     if (matchedSeason) {
+      if (pricingRuleApplied === "large_bed_1_guest" && currency === "EGP") {
+        return {
+          date: nightDate,
+          seasonId: matchedSeason.id,
+          seasonName: matchedSeason.name,
+          unitPrice: LARGE_BED_SINGLE_GUEST_EGP,
+          currency,
+          source: "season",
+        };
+      }
       const seasonPrice = matchedSeason.prices.find(
-        (p) => p.roomTypeId === room.id
+        (p) => p.roomTypeId === effectivePricingRoom.id
       );
       if (!seasonPrice) {
         throw new PricingValidationError(
-          `Missing seasonal price for room "${room.slug}" in season "${matchedSeason.name}" on ${nightDate}`
+          `Missing seasonal price for room "${effectivePricingRoom.slug}" in season "${matchedSeason.name}" on ${nightDate}`
         );
       }
       const unitPrice =
@@ -131,11 +161,17 @@ export function calculateStayPrice(params: {
       };
     }
 
+    const rawDefaultPrice =
+      currency === "EGP"
+        ? effectivePricingRoom.defaultPriceEgp
+        : effectivePricingRoom.defaultPriceUsd;
     const defaultPrice =
-      currency === "EGP" ? room.defaultPriceEgp : room.defaultPriceUsd;
+      pricingRuleApplied === "large_bed_1_guest" && currency === "EGP"
+        ? LARGE_BED_SINGLE_GUEST_EGP
+        : rawDefaultPrice;
     if (!Number.isFinite(defaultPrice) || defaultPrice <= 0) {
       throw new PricingValidationError(
-        `Missing default ${currency} rate for room "${room.slug}"`
+        `Missing default ${currency} rate for room "${effectivePricingRoom.slug}"`
       );
     }
 
@@ -181,5 +217,6 @@ export function calculateStayPrice(params: {
     averageNightlyRate,
     subtotalPerRoom,
     estimatedTotal,
+    pricingRuleApplied,
   };
 }

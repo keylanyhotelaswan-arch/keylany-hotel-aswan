@@ -170,6 +170,7 @@ export interface PriceCalculationResult {
   averageNightlyRate: number;
   subtotalPerRoom: number;
   estimatedTotal: number;
+  pricingRuleApplied?: "large_bed_1_guest" | "large_bed_2_guests_double_rate";
 }
 
 export interface BookingRequest {

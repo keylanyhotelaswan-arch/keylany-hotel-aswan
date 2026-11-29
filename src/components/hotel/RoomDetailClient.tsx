@@ -28,6 +28,8 @@ import {
 } from "@/features/localization/dictionary";
 import { getUiCopy } from "@/features/localization/ui-copy";
 import { BOOKING_RULES_I18N } from "@/features/booking/rules-i18n";
+import { isLargeBedRoom } from "@/features/pricing/calculator";
+import { getLargeBedUiText } from "@/features/pricing/large-bed-copy";
 import { formatRoomCapacityLabel } from "@/features/rooms/capacity-display";
 import type { Locale, PricingSeason, RoomType } from "@/types/hotel";
 
@@ -225,6 +227,11 @@ export function RoomDetailClient({
                     / {t.rooms.perNight}
                   </strong>
                 </div>
+                {isLargeBedRoom(room) && (
+                  <div className="rounded-xl border border-gold-300 bg-gold-50 px-3.5 py-2 text-xs font-semibold text-navy-900">
+                    {getLargeBedUiText(locale).dualRateCardHint}
+                  </div>
+                )}
                 {seasons.map((season) => {
                   const sp = season.prices.find((p) => p.roomTypeId === room.id);
                   if (!sp) return null;
