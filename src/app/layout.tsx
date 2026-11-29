@@ -32,7 +32,11 @@ export async function generateMetadata(): Promise<Metadata> {
       default:
         locale === "ar"
           ? "فندق الكيلاني أسوان | إقامة مريحة في قلب وسط البلد"
-          : "Keylany Hotel Aswan | Hotel in Aswan Downtown, Egypt",
+          : locale === "it"
+            ? "Keylany Hotel Aswan | Hotel nel Centro di Assuan, Egitto"
+            : locale === "es"
+              ? "Keylany Hotel Aswan | Hotel en el Centro de Asuán, Egipto"
+              : "Keylany Hotel Aswan | Hotel in Aswan Downtown, Egypt",
       template: `%s | ${t.brandName}`,
     },
     description: t.hero.subtitle,
@@ -121,7 +125,7 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
         />
       </head>
       <body className="min-h-screen flex flex-col font-sans bg-sand-50 text-charcoal-900 pb-16 md:pb-0">

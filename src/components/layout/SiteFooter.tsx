@@ -52,7 +52,7 @@ export function SiteFooter({
               </Link>
             </li>
             <li>
-              <Link href="/about" className="hover:text-gold-300 transition">
+              <Link href="/#about" className="hover:text-gold-300 transition">
                 {t.nav.about}
               </Link>
             </li>
@@ -72,17 +72,18 @@ export function SiteFooter({
               </Link>
             </li>
             <li>
-              <Link href="/tours" className="hover:text-gold-300 transition">
-                {t.nav.tours}
+              <Link href="/#stay-policies" className="hover:text-gold-300 transition">
+                {locale === "ar"
+                  ? "نظام التسكين"
+                  : locale === "it"
+                    ? "Regole Soggiorno"
+                    : locale === "es"
+                      ? "Normas de Estancia"
+                      : "Stay Policies"}
               </Link>
             </li>
             <li>
-              <Link href="/services" className="hover:text-gold-300 transition">
-                {t.nav.services}
-              </Link>
-            </li>
-            <li>
-              <Link href="/location" className="hover:text-gold-300 transition">
+              <Link href="/#location" className="hover:text-gold-300 transition">
                 {t.nav.location}
               </Link>
             </li>

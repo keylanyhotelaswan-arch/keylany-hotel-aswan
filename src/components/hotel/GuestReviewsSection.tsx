@@ -13,20 +13,40 @@ export function GuestReviewsSection({
   locale: Locale;
 }) {
   if (reviews.length === 0) return null;
-  const isAr = locale === "ar";
+
+  const eyebrow =
+    locale === "ar"
+      ? "آراء ضيوفنا"
+      : locale === "it"
+        ? "Recensioni Ospiti"
+        : locale === "es"
+          ? "Opiniones"
+          : "Guest Voices";
+  const title =
+    locale === "ar"
+      ? "تقييمات نزلاء فندق الكيلاني"
+      : locale === "it"
+        ? "Esperienze Verificate dei Nostri Ospiti"
+        : locale === "es"
+          ? "Experiencias Verificadas de Huéspedes"
+          : "Verified Guest Experiences";
+  const subtitle =
+    locale === "ar"
+      ? "تجارب وانطباعات حقيقية لنزلائنا في وسط مدينة أسوان."
+      : locale === "it"
+        ? "Feedback autentici di chi ha soggiornato nel cuore di Assuan."
+        : locale === "es"
+          ? "Comentarios reales de huéspedes que se alojaron en el centro de Asuán."
+          : "Genuine feedback from guests who stayed with us in Downtown Aswan.";
 
   return (
     <section className="section-padding bg-sand-50 border-t border-sand-200">
       <div className="container-hotel space-y-10">
         <SectionHeading
           align="center"
-          eyebrow={isAr ? "آراء ضيوفنا" : "Guest Voices"}
-          title={isAr ? "تقييمات نزلاء فندق الكيلاني" : "Verified Guest Experiences"}
-          subtitle={
-            isAr
-              ? "تجارب وانطباعات حقيقية لنزلائنا في وسط مدينة أسوان."
-              : "Genuine feedback from guests who stayed with us in Downtown Aswan."
-          }
+          eyebrow={eyebrow}
+          title={title}
+          subtitle={subtitle}
         />
         <div className="grid gap-6 md:grid-cols-3">
           {reviews.slice(0, 6).map((rev, idx) => (

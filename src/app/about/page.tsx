@@ -31,8 +31,12 @@ export default async function AboutPage() {
             />
             <p className="text-base leading-relaxed text-slate-600">
               {locale === "ar"
-                ? "يقع فندق الكيلاني في قلب وسط مدينة أسوان بشارع الكيلاني (الشارع الجديد)، ويقدم للزوار من مصر ومختلف دول العالم إقامة هادئة ومكيفة مع حمامات خاصة، واستقبال يعمل على مدار 24 ساعة، وتنظيف يومي، وسهولة الوصول إلى محطة القطار والأسواق وكورنيش النيل."
-                : "Located on El Keylany Street (New Street) in Downtown Aswan, Keylany Hotel Aswan welcomes Egyptian families and international travelers with air-conditioned private rooms, 24-hour reception care, daily housekeeping, and effortless proximity to Aswan's railway station, markets, and Nile Corniche."}
+                ? "يقع فندق الكيلاني في قلب وسط مدينة أسوان بالشارع الجديد أمام صيدلية المناهري، ويقدم للزوار من مصر ومختلف دول العالم إقامة هادئة ومكيفة مع حمامات خاصة، واستقبال يعمل على مدار 24 ساعة، وتنظيف يومي، وسهولة الوصول إلى محطة القطار والأسواق وكورنيش النيل."
+                : locale === "it"
+                  ? "Situato su Al-Share' Al-Jadeed davanti alla Farmacia Al-Manahry nel centro di Assuan, il Keylany Hotel Aswan offre 25 camere climatizzate con bagno privato, reception 24 ore su 24 e pulizia giornaliera."
+                  : locale === "es"
+                    ? "Ubicado en Al-Share' Al-Jadeed frente a la Farmacia Al-Manahry en el centro de Asuán, Keylany Hotel Aswan ofrece 25 habitaciones con aire acondicionado, baño privado y recepción las 24 horas."
+                    : "Located on Al-Share' Al-Jadeed opposite Al-Manahry Pharmacy in Downtown Aswan, Keylany Hotel Aswan welcomes Egyptian families and international travelers with 25 air-conditioned private rooms, 24-hour reception care, daily housekeeping, and effortless proximity to Aswan's railway station and Nile Corniche."}
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/rooms" className="btn-primary">
@@ -46,7 +50,7 @@ export default async function AboutPage() {
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-sand-200 bg-sand-100 shadow-card">
               <img
-                src="/images/hotel/hero-placeholder.svg"
+                src="/images/uploads/reception/1795735577545-ea481674.jpeg"
                 alt={profile.name}
                 className="aspect-[16/10] w-full object-cover"
               />

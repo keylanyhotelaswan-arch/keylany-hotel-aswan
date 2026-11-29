@@ -18,7 +18,7 @@ const createSchema = z.object({
   guestPhone: z.string().min(6).max(40),
   guestEmail: z.string().email().optional().or(z.literal("")),
   guestNotes: z.string().max(1000).optional(),
-  locale: z.enum(["ar", "en", "de", "fr", "zh"]).default("en"),
+  locale: z.enum(["ar", "en", "it", "es"]).default("en"),
 });
 
 export async function GET(request: Request) {

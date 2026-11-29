@@ -269,7 +269,13 @@ export function RoomDetailClient({
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500"
               >
                 <MessageCircle className="h-4 w-4" />
-                {locale === "ar" ? "احجز عبر واتساب" : "Book via WhatsApp"}
+                {locale === "ar"
+                  ? "احجز عبر واتساب"
+                  : locale === "it"
+                    ? "Prenota su WhatsApp"
+                    : locale === "es"
+                      ? "Reservar por WhatsApp"
+                      : "Book via WhatsApp"}
               </a>
               <button
                 type="button"

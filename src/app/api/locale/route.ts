@@ -4,7 +4,7 @@ import { LOCALE_COOKIE, normalizeLocale } from "@/features/localization/server";
 import { jsonError, jsonOk } from "@/lib/api-utils";
 
 const schema = z.object({
-  locale: z.enum(["ar", "en", "de", "fr", "zh"]),
+  locale: z.enum(["ar", "en", "it", "es"]),
 });
 
 export async function POST(request: Request) {

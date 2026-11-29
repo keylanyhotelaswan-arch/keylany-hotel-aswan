@@ -28,15 +28,22 @@ export function SiteHeader({
 
   const isAdminRoute = pathname?.startsWith("/admin");
 
+  const stayPolicyLabel =
+    locale === "ar"
+      ? "نظام التسكين"
+      : locale === "it"
+        ? "Regole Soggiorno"
+        : locale === "es"
+          ? "Normas de Estancia"
+          : "Stay Policies";
+
   const navLinks = [
     { href: "/", label: t.nav.home },
-    { href: "/about", label: t.nav.about },
+    { href: "/#about", label: t.nav.about },
     { href: "/rooms", label: t.nav.rooms },
-    { href: "/allocation", label: t.nav.allocation },
+    { href: "/#stay-policies", label: stayPolicyLabel },
     { href: "/gallery", label: t.nav.gallery },
-    { href: "/tours", label: t.nav.tours },
-    { href: "/services", label: t.nav.services },
-    { href: "/location", label: t.nav.location },
+    { href: "/#location", label: t.nav.location },
     { href: "/contact", label: t.nav.contact },
   ];
 
@@ -60,7 +67,7 @@ export function SiteHeader({
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gold-300/60 bg-sand-50/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-gold-300/60 bg-white/95 backdrop-blur-md shadow-sm">
       {profile.promotionActive && profile.promotionBanner?.[locale] && (
         <div className="bg-navy-900 px-4 py-1.5 text-center text-xs font-medium text-gold-200">
           {profile.promotionBanner[locale]}
@@ -89,18 +96,18 @@ export function SiteHeader({
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden xl:flex items-center gap-3 2xl:gap-4"
+          className="hidden xl:flex items-center gap-4 2xl:gap-5"
         >
           {navLinks.map((item) => {
             const active =
               item.href === "/"
                 ? pathname === "/"
-                : pathname?.startsWith(item.href);
+                : !item.href.startsWith("/#") && pathname?.startsWith(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap text-xs 2xl:text-sm font-medium transition-colors ${
+                className={`whitespace-nowrap text-xs 2xl:text-sm font-semibold transition-colors ${
                   active
                     ? "text-gold-600"
                     : "text-navy-900/80 hover:text-navy-900"
@@ -113,21 +120,23 @@ export function SiteHeader({
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
-          <div className="hidden sm:flex items-center gap-1 rounded-xl border border-sand-200 bg-sand-50 px-2 py-1">
+          {/* International 4-Language Selector (AR, EN, IT, ES) */}
+          <div className="hidden sm:flex items-center gap-1 rounded-xl border border-sand-200 bg-sand-50 px-2.5 py-1.5">
             <Globe className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
             <label htmlFor="header-lang" className="sr-only">
               Language
             </label>
             <select
               id="header-lang"
+              data-testid="language-selector"
               value={locale}
               disabled={switching}
               onChange={(e) => handleLocaleChange(e.target.value as Locale)}
-              className="bg-transparent text-xs font-semibold text-navy-900 focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs font-bold text-navy-900 focus:outline-none cursor-pointer"
             >
               {SUPPORTED_LOCALES.map((code) => (
                 <option key={code} value={code}>
-                  {LOCALE_LABELS[code].shortLabel} · {LOCALE_LABELS[code].nativeName}
+                  {LOCALE_LABELS[code].flag} {LOCALE_LABELS[code].shortLabel} · {LOCALE_LABELS[code].nativeName}
                 </option>
               ))}
             </select>
@@ -141,7 +150,11 @@ export function SiteHeader({
             <span dir="ltr">{profile.phone}</span>
           </a>
 
-          <Link href="/booking" className="btn-gold whitespace-nowrap !px-3 sm:!px-4 !py-2 !text-xs sm:!text-sm">
+          <Link
+            href="/booking"
+            data-testid="navbar-book-now"
+            className="btn-gold whitespace-nowrap !px-4 sm:!px-6 !py-2.5 !text-xs sm:!text-sm !font-extrabold shadow-md hover:scale-105"
+          >
             {t.nav.bookNow}
           </Link>
 
@@ -158,7 +171,7 @@ export function SiteHeader({
 
       <div className="nubian-frieze" aria-hidden="true" />
       {mobileOpen && (
-        <div className="xl:hidden border-t border-sand-200 bg-white px-4 py-4 shadow-lg">
+        <div className="xl:hidden animate-modal-enter border-t border-sand-200 bg-white px-4 py-4 shadow-lg">
           <div className="mb-4 flex flex-wrap gap-1.5">
             {SUPPORTED_LOCALES.map((code) => (
               <button
@@ -166,13 +179,13 @@ export function SiteHeader({
                 type="button"
                 disabled={switching}
                 onClick={() => handleLocaleChange(code)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold border ${
+                className={`rounded-lg px-2.5 py-1.5 text-xs font-bold border transition ${
                   locale === code
                     ? "border-navy-900 bg-navy-900 text-white"
-                    : "border-sand-200 bg-sand-50 text-navy-900"
+                    : "border-sand-200 bg-sand-50 text-navy-900 hover:border-gold-400"
                 }`}
               >
-                {LOCALE_LABELS[code].nativeName}
+                {LOCALE_LABELS[code].flag} {LOCALE_LABELS[code].nativeName}
               </button>
             ))}
           </div>
@@ -182,7 +195,7 @@ export function SiteHeader({
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-navy-900 hover:bg-sand-50"
+                className="rounded-xl px-3 py-2.5 text-sm font-semibold text-navy-900 hover:bg-sand-50"
               >
                 {item.label}
               </Link>

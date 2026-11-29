@@ -14,6 +14,66 @@ function defaultDates() {
   return { arr, dep };
 }
 
+const BAR_TEXT: Record<
+  Locale,
+  {
+    header: string;
+    checkIn: string;
+    checkOut: string;
+    roomType: string;
+    guests: string;
+    max: string;
+    cta: string;
+    mobileCta: string;
+    waLabel: string;
+  }
+> = {
+  ar: {
+    header: "تحقق من التوافر والسعر المباشر فوراً",
+    checkIn: "تاريخ الوصول",
+    checkOut: "تاريخ المغادرة",
+    roomType: "نوع الغرفة",
+    guests: "الأفراد",
+    max: "حتى",
+    cta: "احجز الآن",
+    mobileCta: "احجز الآن",
+    waLabel: "واتساب",
+  },
+  en: {
+    header: "Instant Direct Rate & Availability Check",
+    checkIn: "Check-in",
+    checkOut: "Check-out",
+    roomType: "Room Type",
+    guests: "Guests",
+    max: "Max",
+    cta: "Check Availability",
+    mobileCta: "Book Now",
+    waLabel: "WhatsApp",
+  },
+  it: {
+    header: "Verifica Disponibilità e Tariffa Diretta",
+    checkIn: "Check-in",
+    checkOut: "Check-out",
+    roomType: "Tipologia Camera",
+    guests: "Ospiti",
+    max: "Max",
+    cta: "Verifica Ora",
+    mobileCta: "Prenota Ora",
+    waLabel: "WhatsApp",
+  },
+  es: {
+    header: "Consulta Disponibilidad y Tarifa Directa",
+    checkIn: "Llegada",
+    checkOut: "Salida",
+    roomType: "Habitación",
+    guests: "Huéspedes",
+    max: "Máx",
+    cta: "Consultar",
+    mobileCta: "Reservar Ahora",
+    waLabel: "WhatsApp",
+  },
+};
+
 export function QuickBookingBar({
   rooms,
   locale,
@@ -30,7 +90,7 @@ export function QuickBookingBar({
   const selectedRoom = rooms.find((r) => r.id === roomId) ?? rooms[0];
   const maxGuests = selectedRoom?.maxOccupancy ?? 7;
   const clampedGuests = Math.min(Math.max(1, guests), maxGuests);
-  const isAr = locale === "ar";
+  const l = BAR_TEXT[locale] ?? BAR_TEXT.en;
 
   const bookingHref = `/booking?room=${encodeURIComponent(
     selectedRoom?.id || ""
@@ -38,39 +98,36 @@ export function QuickBookingBar({
     departure
   )}&adults=${clampedGuests}`;
 
-  const waHref = buildWhatsAppUrl(
-    isAr
-      ? `مرحباً فندق الكيلاني أسوان، أرغب في الاستفسار عن التوافر والحجز المباشر:\n- الغرفة: ${
-          selectedRoom ? pickLocalized(selectedRoom.names, "ar") : ""
-        }\n- الوصول: ${arrival}\n- المغادرة: ${departure}\n- عدد الضيوف: ${clampedGuests}`
-      : `Hello Keylany Hotel Aswan, I would like to check direct availability:\n- Room: ${
-          selectedRoom ? pickLocalized(selectedRoom.names, locale) : ""
-        }\n- Check-in: ${arrival}\n- Check-out: ${departure}\n- Guests: ${clampedGuests}`
-  );
+  const roomName = selectedRoom ? pickLocalized(selectedRoom.names, locale) : "Keylany Hotel Aswan";
+  const waMsg =
+    locale === "ar"
+      ? `مرحباً فندق الكيلاني أسوان، أرغب في الاستفسار عن التوافر والحجز المباشر:\n- الغرفة: ${roomName}\n- الوصول: ${arrival}\n- المغادرة: ${departure}\n- عدد الضيوف: ${clampedGuests}`
+      : locale === "it"
+        ? `Salve Keylany Hotel Aswan, vorrei verificare la disponibilità:\n- Camera: ${roomName}\n- Check-in: ${arrival}\n- Check-out: ${departure}\n- Ospiti: ${clampedGuests}`
+        : locale === "es"
+          ? `Hola Keylany Hotel Aswan, quiero consultar disponibilidad:\n- Habitación: ${roomName}\n- Llegada: ${arrival}\n- Salida: ${departure}\n- Huéspedes: ${clampedGuests}`
+          : `Hello Keylany Hotel Aswan, I would like to check direct availability:\n- Room: ${roomName}\n- Check-in: ${arrival}\n- Check-out: ${departure}\n- Guests: ${clampedGuests}`;
+
+  const waHref = buildWhatsAppUrl(waMsg);
 
   return (
     <>
-      {/* Glassmorphic Desktop / Tablet Quick-Booking Widget */}
       <div
         data-testid="hero-quick-booking-bar"
-        className="rounded-2xl border border-gold-300/70 bg-white/95 p-4 sm:p-5 text-charcoal-900 shadow-elevated backdrop-blur-md"
+        className="rounded-2xl border border-gold-300/75 bg-white/95 p-4 sm:p-5 text-charcoal-900 shadow-2xl backdrop-blur-md"
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-sand-200 pb-2.5 text-xs">
-          <div className="flex items-center gap-1.5 font-semibold text-navy-900">
+          <div className="flex items-center gap-1.5 font-bold text-navy-900">
             <ShieldCheck className="h-4 w-4 text-gold-600" />
-            <span>
-              {isAr
-                ? "تحقق من التوافر والسعر المباشر فوراً"
-                : "Instant Direct Rate & Availability Check"}
-            </span>
+            <span>{l.header}</span>
           </div>
           {selectedRoom && (
             <div className="flex items-center gap-2 font-bold text-navy-900" dir="ltr">
-              <span className="rounded-md bg-gold-50 px-2 py-0.5 text-[11px] text-gold-700 border border-gold-200">
+              <span className="rounded-md bg-gold-50 px-2.5 py-0.5 text-[11px] text-gold-700 border border-gold-200">
                 {formatMoney(selectedRoom.defaultPriceEgp, "EGP", locale)}
               </span>
               <span className="text-slate-400">/</span>
-              <span className="rounded-md bg-navy-900/5 px-2 py-0.5 text-[11px] text-navy-900 border border-navy-900/15">
+              <span className="rounded-md bg-navy-900/5 px-2.5 py-0.5 text-[11px] text-navy-900 border border-navy-900/15">
                 {formatMoney(selectedRoom.defaultPriceUsd, "USD", locale)}
               </span>
             </div>
@@ -81,7 +138,7 @@ export function QuickBookingBar({
           <div className="min-w-0 lg:col-span-3">
             <label className="mb-1 flex items-center gap-1 text-[11px] font-bold text-navy-900">
               <CalendarDays className="h-3.5 w-3.5 text-gold-600 shrink-0" />
-              {isAr ? "تاريخ الوصول" : "Check-in"}
+              {l.checkIn}
             </label>
             <input
               type="date"
@@ -94,7 +151,7 @@ export function QuickBookingBar({
           <div className="min-w-0 lg:col-span-3">
             <label className="mb-1 flex items-center gap-1 text-[11px] font-bold text-navy-900">
               <CalendarDays className="h-3.5 w-3.5 text-gold-600 shrink-0" />
-              {isAr ? "تاريخ المغادرة" : "Check-out"}
+              {l.checkOut}
             </label>
             <input
               type="date"
@@ -106,7 +163,7 @@ export function QuickBookingBar({
 
           <div className="min-w-0 lg:col-span-3">
             <label className="mb-1 block text-[11px] font-bold text-navy-900">
-              {isAr ? "نوع الغرفة" : "Room Type"}
+              {l.roomType}
             </label>
             <select
               value={selectedRoom?.id || ""}
@@ -121,7 +178,7 @@ export function QuickBookingBar({
             >
               {rooms.map((r) => (
                 <option key={r.id} value={r.id}>
-                  {pickLocalized(r.names, locale)} ({isAr ? `حتى ${r.maxOccupancy}` : `Max ${r.maxOccupancy}`})
+                  {pickLocalized(r.names, locale)} ({l.max} {r.maxOccupancy})
                 </option>
               ))}
             </select>
@@ -130,7 +187,7 @@ export function QuickBookingBar({
           <div className="min-w-0 lg:col-span-1">
             <label className="mb-1 flex items-center gap-1 text-[11px] font-bold text-navy-900">
               <Users className="h-3.5 w-3.5 text-gold-600 shrink-0" />
-              {isAr ? "الأفراد" : "Guests"}
+              {l.guests}
             </label>
             <select
               value={clampedGuests}
@@ -148,24 +205,22 @@ export function QuickBookingBar({
           <div className="min-w-0 lg:col-span-2 flex gap-2">
             <Link
               href={bookingHref}
-              className="btn-gold w-full !py-2.5 !px-3 !text-xs font-bold shadow-md"
+              className="btn-gold w-full !py-2.5 !px-3 !text-xs font-extrabold shadow-md hover:scale-[1.02]"
             >
               <Search className="h-3.5 w-3.5 shrink-0" />
-              {isAr ? "احجز الآن" : "Check Availability"}
+              {l.cta}
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Compact Sticky Mobile Quick-Booking Bar */}
+      {/* Prominent Full-Width Sticky Mobile Bottom CTA Bar */}
       <div
         data-testid="mobile-sticky-booking-bar"
-        className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-2 border-t border-gold-400/50 bg-navy-900/95 px-3 py-2.5 text-white shadow-elevated backdrop-blur-md md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-2 border-t border-gold-400/60 bg-navy-900/95 px-3 py-2.5 text-white shadow-elevated backdrop-blur-md md:hidden"
       >
-        <div className="min-w-0">
-          <div className="truncate text-xs font-bold text-gold-300">
-            {selectedRoom ? pickLocalized(selectedRoom.names, locale) : "Keylany Hotel Aswan"}
-          </div>
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-xs font-bold text-gold-300">{roomName}</div>
           {selectedRoom && (
             <div className="text-[11px] text-sand-100" dir="ltr">
               {formatMoney(selectedRoom.defaultPriceEgp, "EGP", locale)} ·{" "}
@@ -178,16 +233,16 @@ export function QuickBookingBar({
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white"
+            className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white"
           >
-            <MessageCircle className="h-3.5 w-3.5" />
-            {isAr ? "واتساب" : "WhatsApp"}
+            <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+            <span>{l.waLabel}</span>
           </a>
           <Link
             href={bookingHref}
-            className="btn-gold !px-3.5 !py-2 !text-xs font-bold"
+            className="btn-gold !px-4 !py-2.5 !text-xs font-extrabold shadow-md"
           >
-            {isAr ? "احجز الآن" : "Book Now"}
+            {l.mobileCta}
           </Link>
         </div>
       </div>

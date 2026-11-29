@@ -49,8 +49,12 @@ export default async function LocationPage() {
                 <Train className="h-5 w-5 text-gold-600 shrink-0 mt-0.5" />
                 <span>
                   {locale === "ar"
-                    ? "موقع مركزي في وسط البلد مع توفر خدمة توصيل من محطة قطار أسوان (10 دولار) ومطار أسوان الدولي (20 دولار)."
-                    : "Central Downtown Aswan location with hotel transfers available from Aswan Train Station ($10) and Aswan International Airport ($20)."}
+                    ? "موقع مركزي في الشارع الجديد أمام صيدلية المناهري بوسط البلد، على بُعد خطوات من محطة قطار أسوان وكورنيش النيل."
+                    : locale === "it"
+                      ? "Posizione centrale su Al-Share' Al-Jadeed, davanti alla Farmacia Al-Manahry, a due passi dalla stazione di Assuan e dal Nilo."
+                      : locale === "es"
+                        ? "Ubicación céntrica en Al-Share' Al-Jadeed, frente a la Farmacia Al-Manahry, a pasos de la estación de trenes y el Nilo."
+                        : "Central location on Al-Share' Al-Jadeed, opposite Al-Manahry Pharmacy in Downtown Aswan, steps from Aswan Train Station and the Nile Corniche."}
                 </span>
               </div>
               <div className="flex items-center gap-3">

@@ -8,19 +8,18 @@ export const DEFAULT_HOTEL_PROFILE: HotelProfileSettings = {
   whatsappUrl: "https://wa.me/201124809095",
   mapsUrl: "https://maps.app.goo.gl/xn8ffyFWcqvCG46H9",
   addressEn:
-    "25 El Keylany Street, New Street, next to El Keylany Shrine and opposite Dark Store, Downtown Aswan, Egypt.",
+    "25 El Keylany Street (Al-Share' Al-Jadeed), opposite Al-Manahry Pharmacy, Downtown Aswan, Egypt.",
   addressAr:
-    "25 شارع الكيلاني، الشارع الجديد، بجوار مقام الكيلاني، أمام دارك استور، وسط البلد، أسوان، مصر.",
+    "25 شارع الكيلاني (الشارع الجديد)، أمام صيدلية المناهري، وسط البلد – أسوان، مصر.",
   checkIn: "1:00 PM",
   checkOut: "11:00 AM",
   email: "reservations@keylanyhotel.com",
   promotionActive: false,
   promotionBanner: {
-    ar: "احجز إقامتك الشتوية في أسوان مباشرة عبر الاستقبال والواتساب",
-    en: "Request your Winter 2026–2027 Aswan stay directly with reception via WhatsApp",
-    de: "Fragen Sie Ihren Winteraufenthalt 2026–2027 in Assuan direkt über WhatsApp an",
-    fr: "Demandez votre séjour d'hiver 2026–2027 à Assouan directement via WhatsApp",
-    zh: "通过 WhatsApp 直接向酒店前台咨询预订 2026–2027 冬季阿斯旺住宿",
+    ar: "احجز إقامتك في أسوان مباشرة عبر الاستقبال والواتساب بأفضل سعر",
+    en: "Book your Aswan stay directly with reception via WhatsApp at our best direct rate",
+    it: "Prenota il tuo soggiorno ad Assuan direttamente con la reception su WhatsApp alla migliore tariffa",
+    es: "Reserva tu estancia en Asuán directamente con recepción por WhatsApp al mejor precio",
   },
 };
 
@@ -39,11 +38,10 @@ export type VerifiedFacilityKey = (typeof VERIFIED_FACILITY_KEYS)[number];
 
 export const LOCALE_LABELS: Record<
   Locale,
-  { code: Locale; nativeName: string; shortLabel: string; dir: "rtl" | "ltr" }
+  { code: Locale; flag: string; nativeName: string; shortLabel: string; dir: "rtl" | "ltr" }
 > = {
-  ar: { code: "ar", nativeName: "العربية", shortLabel: "AR", dir: "rtl" },
-  en: { code: "en", nativeName: "English", shortLabel: "EN", dir: "ltr" },
-  de: { code: "de", nativeName: "Deutsch", shortLabel: "DE", dir: "ltr" },
-  fr: { code: "fr", nativeName: "Français", shortLabel: "FR", dir: "ltr" },
-  zh: { code: "zh", nativeName: "简体中文", shortLabel: "ZH", dir: "ltr" },
+  ar: { code: "ar", flag: "🇪🇬", nativeName: "العربية", shortLabel: "AR", dir: "rtl" },
+  en: { code: "en", flag: "🇬🇧", nativeName: "English", shortLabel: "EN", dir: "ltr" },
+  it: { code: "it", flag: "🇮🇹", nativeName: "Italiano", shortLabel: "IT", dir: "ltr" },
+  es: { code: "es", flag: "🇪🇸", nativeName: "Español", shortLabel: "ES", dir: "ltr" },
 };

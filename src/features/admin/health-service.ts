@@ -25,8 +25,6 @@ const EXPECTED_PUBLIC_ROUTES = [
   "rooms/[slug]",
   "allocation",
   "gallery",
-  "tours",
-  "tours/[slug]",
   "services",
   "location",
   "contact",

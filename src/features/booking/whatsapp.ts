@@ -66,15 +66,20 @@ export function buildRoomInquiryWhatsAppUrl(params: {
   departureDate?: string;
   phoneNumber?: string;
 }): string {
-  const isAr = params.locale === "ar";
-  const datesLine =
-    params.arrivalDate && params.departureDate
-      ? isAr
-        ? `\n- التواريخ: ${params.arrivalDate} إلى ${params.departureDate}`
-        : `\n- Dates: ${params.arrivalDate} to ${params.departureDate}`
-      : "";
-  const msg = isAr
-    ? `مرحباً فندق الكيلاني أسوان، أرغب في حجز:\n- الغرفة: ${params.roomName}${datesLine}\n- السعر المرجعي: ${params.priceEgp} EGP / $${params.priceUsd} USD`
-    : `Hello Keylany Hotel Aswan, I would like to book:\n- Room: ${params.roomName}${datesLine}\n- Direct Rate: ${params.priceEgp} EGP / $${params.priceUsd} USD`;
+  const hasDates = Boolean(params.arrivalDate && params.departureDate);
+  let msg = "";
+  if (params.locale === "ar") {
+    const dates = hasDates ? `\n- التواريخ: ${params.arrivalDate} إلى ${params.departureDate}` : "";
+    msg = `مرحباً فندق الكيلاني أسوان، أرغب في حجز:\n- الغرفة: ${params.roomName}${dates}\n- السعر المرجعي: ${params.priceEgp} EGP / $${params.priceUsd} USD`;
+  } else if (params.locale === "it") {
+    const dates = hasDates ? `\n- Date: ${params.arrivalDate} al ${params.departureDate}` : "";
+    msg = `Salve Keylany Hotel Aswan, vorrei prenotare:\n- Camera: ${params.roomName}${dates}\n- Tariffa diretta: ${params.priceEgp} EGP / $${params.priceUsd} USD`;
+  } else if (params.locale === "es") {
+    const dates = hasDates ? `\n- Fechas: ${params.arrivalDate} al ${params.departureDate}` : "";
+    msg = `Hola Keylany Hotel Aswan, me gustaría reservar:\n- Habitación: ${params.roomName}${dates}\n- Tarifa directa: ${params.priceEgp} EGP / $${params.priceUsd} USD`;
+  } else {
+    const dates = hasDates ? `\n- Dates: ${params.arrivalDate} to ${params.departureDate}` : "";
+    msg = `Hello Keylany Hotel Aswan, I would like to book:\n- Room: ${params.roomName}${dates}\n- Direct Rate: ${params.priceEgp} EGP / $${params.priceUsd} USD`;
+  }
   return buildWhatsAppUrl(msg, params.phoneNumber);
 }

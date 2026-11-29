@@ -51,55 +51,40 @@ export const BOOKING_RULES_I18N: Record<Locale, BookingRulesMessages> = {
     singleRoomCoupleTag: "1 Guest (or married couple sharing 1 bed)",
     exclusiveSingleUnitTag: "Only 1 unit in the hotel",
   },
-  de: {
-    roomCapacityBadge: "Max. Belegung:",
-    unitsInHotel: "Bestand im Hotel:",
-    availableForDates: "Verfügbar für gewählte Daten:",
+  it: {
+    roomCapacityBadge: "Capacità max:",
+    unitsInHotel: "Unità in hotel:",
+    availableForDates: "Disponibile per le date scelte:",
     unavailableForDates:
-      "Für die gewählten Daten sind keine Einheiten dieser Kategorie verfügbar.",
-    coupleRuleTitle: "Einzelzimmer-Bedingung für 2 Personen",
+      "Nessuna unità di questa tipologia è disponibile per le date selezionate.",
+    coupleRuleTitle: "Condizione Camera Matrimoniale / Singola per 2 ospiti",
     coupleRuleDesc:
-      "Das Einzelzimmer ist für 1 Person geeignet oder für 2 Personen NUR als Ehepaar in einem Bett.",
+      "La Camera Singola / Letto Grande ospita 1 persona oppure 2 persone SOLO se coppia sposata nello stesso letto.",
     coupleRuleCheckbox:
-      "Ich bestätige, dass die 2 Gäste ein Ehepaar sind und sich ein Bett teilen",
+      "Confermo che i 2 ospiti sono una coppia sposata che condivide un unico letto",
     coupleRuleRequiredError:
-      "Bitte bestätigen Sie die Ehepaar-Bedingung oder wählen Sie ein Doppelzimmer.",
+      "Per 2 ospiti in Camera Singola è necessario confermare la condizione coppia sposata, altrimenti scegli una Camera Doppia.",
     coupleNoChildrenError:
-      "Das Einzelzimmer bietet maximal Platz für 2 Erwachsene (Ehepaar).",
-    singleRoomCoupleTag: "1 Gast (oder Ehepaar in 1 Bett)",
-    exclusiveSingleUnitTag: "Nur 1 Einheit im Hotel verfügbar",
+      "La Camera Singola / Letto Grande ospita al massimo 2 adulti (coppia sposata) senza bambini extra.",
+    singleRoomCoupleTag: "1 Ospite (o coppia sposata in 1 letto)",
+    exclusiveSingleUnitTag: "Solo 1 unità disponibile in hotel",
   },
-  fr: {
-    roomCapacityBadge: "Capacité max. :",
-    unitsInHotel: "Unités dans l'hôtel :",
-    availableForDates: "Disponible pour ces dates :",
+  es: {
+    roomCapacityBadge: "Capacidad máx.:",
+    unitsInHotel: "Unidades en el hotel:",
+    availableForDates: "Disponible para las fechas elegidas:",
     unavailableForDates:
-      "Aucune unité de ce type n'est disponible aux dates sélectionnées.",
-    coupleRuleTitle: "Condition Chambre Simple pour 2 personnes",
+      "No hay unidades disponibles de esta categoría en las fechas seleccionadas.",
+    coupleRuleTitle: "Condición Habitación Cama Grande para 2 huéspedes",
     coupleRuleDesc:
-      "La Chambre Simple accueille 1 personne, ou 2 personnes UNIQUEMENT s'il s'agit d'un couple marié partageant un seul lit.",
+      "La Habitación Individual / Cama Grande admite 1 persona o 2 personas ÚNICAMENTE si son matrimonio compartiendo una cama.",
     coupleRuleCheckbox:
-      "Je confirme que les 2 voyageurs sont un couple marié partageant un seul lit",
+      "Confirmo que los 2 huéspedes son matrimonio y comparten una cama",
     coupleRuleRequiredError:
-      "Veuillez confirmer la condition couple marié ou choisir une Chambre Double.",
+      "Para 2 huéspedes en esta habitación debe confirmar que son pareja casada; de lo contrario, elija Habitación Doble.",
     coupleNoChildrenError:
-      "La Chambre Simple accueille au maximum 2 adultes (couple marié).",
-    singleRoomCoupleTag: "1 pers. (ou couple marié sur 1 lit)",
-    exclusiveSingleUnitTag: "1 seule unité dans l'hôtel",
-  },
-  zh: {
-    roomCapacityBadge: "最大容纳人数：",
-    unitsInHotel: "酒店房间总数：",
-    availableForDates: "所选日期剩余可订：",
-    unavailableForDates: "所选日期该房型已满或已被占用，无法预订。",
-    coupleRuleTitle: "单人间 2 人入住特别说明",
-    coupleRuleDesc:
-      "单人间适合 1 位宾客入住；仅在夫妻双方合用一张床的情况下允许 2 人入住，不支持非夫妻关系的两位宾客预订。",
-    coupleRuleCheckbox: "本人确认 2 位入住宾客为夫妻关系且合用一张床",
-    coupleRuleRequiredError:
-      "单人间预订 2 人入住需确认夫妻合床条件；非夫妻宾客请选择双人间。",
-    coupleNoChildrenError: "单人间最多容纳 2 位成人（夫妻），不可额外加住儿童。",
-    singleRoomCoupleTag: "1人（或夫妻合用1张床）",
-    exclusiveSingleUnitTag: "全酒店仅设 1 间",
+      "La Habitación Individual / Cama Grande admite un máximo de 2 adultos (matrimonio) sin niños adicionales.",
+    singleRoomCoupleTag: "1 Huésped (o pareja casada en 1 cama)",
+    exclusiveSingleUnitTag: "Solo 1 unidad disponible en el hotel",
   },
 };

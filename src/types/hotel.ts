@@ -1,8 +1,16 @@
-export type Locale = "ar" | "en" | "de" | "fr" | "zh";
+export type Locale = "ar" | "en" | "it" | "es";
 
-export const SUPPORTED_LOCALES: Locale[] = ["ar", "en", "de", "fr", "zh"];
+export const SUPPORTED_LOCALES: Locale[] = ["ar", "en", "it", "es"];
 
-export type LocalizedText = Record<Locale, string>;
+export type LocalizedText = {
+  ar: string;
+  en: string;
+  it?: string;
+  es?: string;
+  de?: string;
+  fr?: string;
+  zh?: string;
+};
 
 export type NationalityCategory = "egyptian" | "international";
 export type Currency = "EGP" | "USD";

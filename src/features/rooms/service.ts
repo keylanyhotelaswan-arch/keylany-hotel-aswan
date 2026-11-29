@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { HOTEL_UNIT_DISTRIBUTION } from "@/config/room-inventory";
 import { PricingValidationError } from "@/features/pricing/calculator";
 import { getDb } from "@/lib/db";
 import type { LocalizedText, RoomImage, RoomType } from "@/types/hotel";
@@ -45,7 +46,13 @@ interface RoomImageRow {
 }
 
 function mapRoomRow(row: RoomRow, images: RoomImage[]): RoomType {
-  const emptyLoc: LocalizedText = { ar: "", en: "", de: "", fr: "", zh: "" };
+  const emptyLoc: LocalizedText = { ar: "", en: "", it: "", es: "" };
+  const invMatch = HOTEL_UNIT_DISTRIBUTION.find((u) => u.dbRoomSlug === row.slug);
+  const rawNames = parseJson<LocalizedText>(row.names_json, emptyLoc);
+  const rawShort = parseJson<LocalizedText>(row.short_descriptions_json, emptyLoc);
+  const rawDesc = parseJson<LocalizedText>(row.descriptions_json, emptyLoc);
+  const rawBeds = parseJson<LocalizedText>(row.bed_configs_json, emptyLoc);
+
   return {
     id: row.id,
     slug: row.slug,
@@ -57,13 +64,26 @@ function mapRoomRow(row: RoomRow, images: RoomImage[]): RoomType {
     maxOccupancy: Number(row.max_occupancy),
     allowCoupleSharedBed: Boolean(row.allow_couple_shared_bed),
     sizeSqm: row.size_sqm !== null ? Number(row.size_sqm) : null,
-    names: parseJson<LocalizedText>(row.names_json, emptyLoc),
-    shortDescriptions: parseJson<LocalizedText>(
-      row.short_descriptions_json,
-      emptyLoc
-    ),
-    descriptions: parseJson<LocalizedText>(row.descriptions_json, emptyLoc),
-    bedConfigs: parseJson<LocalizedText>(row.bed_configs_json, emptyLoc),
+    names: {
+      ...rawNames,
+      it: rawNames.it || invMatch?.names.it || rawNames.en,
+      es: rawNames.es || invMatch?.names.es || rawNames.en,
+    },
+    shortDescriptions: {
+      ...rawShort,
+      it: rawShort.it || invMatch?.descriptions.it || rawShort.en,
+      es: rawShort.es || invMatch?.descriptions.es || rawShort.en,
+    },
+    descriptions: {
+      ...rawDesc,
+      it: rawDesc.it || invMatch?.descriptions.it || rawDesc.en,
+      es: rawDesc.es || invMatch?.descriptions.es || rawDesc.en,
+    },
+    bedConfigs: {
+      ...rawBeds,
+      it: rawBeds.it || invMatch?.bedSummary.it || rawBeds.en,
+      es: rawBeds.es || invMatch?.bedSummary.es || rawBeds.en,
+    },
     facilities: parseJson<string[]>(row.facilities_json, []),
     defaultPriceEgp: Number(row.default_price_egp),
     defaultPriceUsd: Number(row.default_price_usd),

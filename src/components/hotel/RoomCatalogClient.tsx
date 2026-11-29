@@ -92,7 +92,30 @@ export function RoomCatalogClient({
             const name = pickLocalized(room.names, locale);
             const shortDesc = pickLocalized(room.shortDescriptions, locale);
             const bedConfig = pickLocalized(room.bedConfigs, locale);
-            const isAr = locale === "ar";
+            const directRateLabel =
+              locale === "ar"
+                ? "السعر المباشر / ليلة"
+                : locale === "it"
+                  ? "Tariffa Diretta / Notte"
+                  : locale === "es"
+                    ? "Tarifa Directa / Noche"
+                    : "Direct Rate / Night";
+            const badgeRateLabel =
+              locale === "ar"
+                ? "أفضل سعر مباشر"
+                : locale === "it"
+                  ? "Migliore Tariffa"
+                  : locale === "es"
+                    ? "Mejor Tarifa"
+                    : "Best Direct Rate";
+            const waBookLabel =
+              locale === "ar"
+                ? "احجز عبر واتساب"
+                : locale === "it"
+                  ? "Prenota su WhatsApp"
+                  : locale === "es"
+                    ? "Reservar por WhatsApp"
+                    : "Book via WhatsApp";
             const waRoomHref = buildRoomInquiryWhatsAppUrl({
               roomName: name,
               locale,
@@ -146,7 +169,7 @@ export function RoomCatalogClient({
                     />
                     <div className="absolute top-2.5 start-2.5 inline-flex items-center gap-1 rounded-full bg-navy-900/90 px-2.5 py-1 text-[10px] font-bold text-gold-300 shadow-sm backdrop-blur-sm">
                       <ShieldCheck className="h-3 w-3" />
-                      {isAr ? "أفضل سعر مباشر" : "Best Direct Rate"}
+                      {badgeRateLabel}
                     </div>
                     {primaryImg?.isPlaceholder && (
                       <span className="absolute bottom-2.5 start-2.5 rounded-full bg-navy-900/80 px-2.5 py-1 text-[11px] font-medium text-gold-200 backdrop-blur">
@@ -204,7 +227,7 @@ export function RoomCatalogClient({
                     {/* Transparent Dual-Currency Price Strip */}
                     <div className="flex items-center justify-between rounded-xl border border-gold-200 bg-gold-50/70 px-3.5 py-2 text-xs">
                       <span className="font-semibold text-navy-900">
-                        {isAr ? "السعر المباشر / ليلة" : "Direct Rate / Night"}
+                        {directRateLabel}
                       </span>
                       <div className="flex items-center gap-1.5 font-bold text-navy-900" dir="ltr">
                         <span>{formatMoney(room.defaultPriceEgp, "EGP", locale)}</span>
@@ -267,7 +290,7 @@ export function RoomCatalogClient({
                         className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500"
                       >
                         <MessageCircle className="h-3.5 w-3.5" />
-                        {isAr ? "احجز عبر واتساب" : "Book via WhatsApp"}
+                        {waBookLabel}
                       </a>
                     </div>
                   </div>
