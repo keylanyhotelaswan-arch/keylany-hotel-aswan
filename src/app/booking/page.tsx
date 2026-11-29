@@ -17,6 +17,7 @@ export default async function BookingPage({
     room?: string;
     arrival?: string;
     departure?: string;
+    adults?: string;
   }>;
 }) {
   const [locale, rooms, params] = await Promise.all([
@@ -25,6 +26,7 @@ export default async function BookingPage({
     searchParams,
   ]);
   const t = getTranslations(locale);
+  const parsedAdults = params.adults ? Number(params.adults) : undefined;
 
   return (
     <div className="section-padding bg-sand-50/60">
@@ -43,6 +45,11 @@ export default async function BookingPage({
           initialRoomId={params.room}
           initialArrival={params.arrival}
           initialDeparture={params.departure}
+          initialAdults={
+            parsedAdults && Number.isFinite(parsedAdults) && parsedAdults >= 1
+              ? Math.floor(parsedAdults)
+              : undefined
+          }
         />
       </div>
     </div>

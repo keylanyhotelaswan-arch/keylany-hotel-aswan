@@ -2,11 +2,13 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { BedDouble, Calendar, Check, Users } from "lucide-react";
+import { BedDouble, Calendar, Check, MessageCircle, ShieldCheck, Users } from "lucide-react";
 import { NationalitySelector } from "@/components/hotel/NationalitySelector";
 import { useNationality } from "@/components/layout/NationalityContext";
+import { AuthenticHotelImage, ScrollReveal } from "@/components/ui/MotionPrimitives";
 import { Badge } from "@/components/ui/primitives";
 import { BOOKING_RULES_I18N } from "@/features/booking/rules-i18n";
+import { buildRoomInquiryWhatsAppUrl } from "@/features/booking/whatsapp";
 import {
   formatMoney,
   pickLocalized,
@@ -85,11 +87,20 @@ export function RoomCatalogClient({
         </div>
       ) : (
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {rooms.map((room) => {
+          {rooms.map((room, idx) => {
             const primaryImg = room.images[0];
             const name = pickLocalized(room.names, locale);
             const shortDesc = pickLocalized(room.shortDescriptions, locale);
             const bedConfig = pickLocalized(room.bedConfigs, locale);
+            const isAr = locale === "ar";
+            const waRoomHref = buildRoomInquiryWhatsAppUrl({
+              roomName: name,
+              locale,
+              priceEgp: room.defaultPriceEgp,
+              priceUsd: room.defaultPriceUsd,
+              arrivalDate,
+              departureDate,
+            });
 
             let rateDisplay: {
               unit: string;
@@ -125,22 +136,24 @@ export function RoomCatalogClient({
             }
 
             return (
-              <article
-                key={room.id}
-                className="card-hotel flex flex-col overflow-hidden hover:shadow-elevated"
-              >
-                <div className="relative aspect-[16/10] w-full bg-sand-100 overflow-hidden">
-                  <img
-                    src={primaryImg?.imageUrl || "/images/rooms/room-placeholder.svg"}
-                    alt={pickLocalized(primaryImg?.alt, locale, name)}
-                    className="h-full w-full object-cover"
-                  />
-                  {primaryImg?.isPlaceholder && (
-                    <span className="absolute bottom-2.5 start-2.5 rounded-full bg-navy-900/80 px-2.5 py-1 text-[11px] font-medium text-gold-200 backdrop-blur">
-                      {t.common.replaceablePlaceholder}
-                    </span>
-                  )}
-                </div>
+              <ScrollReveal key={room.id} delayMs={Math.min(idx * 65, 320)}>
+                <article className="card-hotel group h-full flex flex-col overflow-hidden hover:-translate-y-1 hover:border-gold-400 hover:shadow-elevated">
+                  <div className="relative aspect-[16/10] w-full bg-sand-100 overflow-hidden">
+                    <AuthenticHotelImage
+                      src={primaryImg?.imageUrl || "/images/rooms/room-placeholder.svg"}
+                      alt={pickLocalized(primaryImg?.alt, locale, name)}
+                      zoomOnHover
+                    />
+                    <div className="absolute top-2.5 start-2.5 inline-flex items-center gap-1 rounded-full bg-navy-900/90 px-2.5 py-1 text-[10px] font-bold text-gold-300 shadow-sm backdrop-blur-sm">
+                      <ShieldCheck className="h-3 w-3" />
+                      {isAr ? "أفضل سعر مباشر" : "Best Direct Rate"}
+                    </div>
+                    {primaryImg?.isPlaceholder && (
+                      <span className="absolute bottom-2.5 start-2.5 rounded-full bg-navy-900/80 px-2.5 py-1 text-[11px] font-medium text-gold-200 backdrop-blur">
+                        {t.common.replaceablePlaceholder}
+                      </span>
+                    )}
+                  </div>
 
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-start justify-between gap-3">
@@ -187,9 +200,23 @@ export function RoomCatalogClient({
                     ))}
                   </ul>
 
-                  <div className="mt-auto pt-5">
+                  <div className="mt-auto pt-5 space-y-3">
+                    {/* Transparent Dual-Currency Price Strip */}
+                    <div className="flex items-center justify-between rounded-xl border border-gold-200 bg-gold-50/70 px-3.5 py-2 text-xs">
+                      <span className="font-semibold text-navy-900">
+                        {isAr ? "السعر المباشر / ليلة" : "Direct Rate / Night"}
+                      </span>
+                      <div className="flex items-center gap-1.5 font-bold text-navy-900" dir="ltr">
+                        <span>{formatMoney(room.defaultPriceEgp, "EGP", locale)}</span>
+                        <span className="text-slate-400">|</span>
+                        <span className="text-gold-700">
+                          {formatMoney(room.defaultPriceUsd, "USD", locale)}
+                        </span>
+                      </div>
+                    </div>
+
                     {!nationality ? (
-                      <div className="rounded-xl border border-dashed border-gold-300 bg-gold-50/60 px-3.5 py-2.5 text-center text-xs font-semibold text-gold-700">
+                      <div className="rounded-xl border border-dashed border-gold-300 bg-sand-50 px-3.5 py-2 text-center text-[11px] font-semibold text-gold-700">
                         {t.nationality.selectToReveal}
                       </div>
                     ) : rateError ? (
@@ -198,10 +225,10 @@ export function RoomCatalogClient({
                       </div>
                     ) : (
                       rateDisplay && (
-                        <div className="rounded-xl bg-sand-50 px-4 py-3">
+                        <div className="rounded-xl bg-sand-50 px-4 py-2.5">
                           <div className="flex items-baseline justify-between gap-2">
                             <span
-                              className="text-xl font-bold text-navy-900"
+                              className="text-lg font-bold text-navy-900"
                               data-testid={`room-price-${room.slug}`}
                             >
                               {rateDisplay.unit}
@@ -220,7 +247,7 @@ export function RoomCatalogClient({
                       )
                     )}
 
-                    <div className="mt-4 grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-2 gap-2">
                       <Link
                         href={`/rooms/${room.slug}`}
                         className="btn-outline !px-3 !py-2 !text-xs text-center"
@@ -233,10 +260,20 @@ export function RoomCatalogClient({
                       >
                         {t.rooms.requestBooking}
                       </Link>
+                      <a
+                        href={waRoomHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        {isAr ? "احجز عبر واتساب" : "Book via WhatsApp"}
+                      </a>
                     </div>
                   </div>
                 </div>
               </article>
+              </ScrollReveal>
             );
           })}
         </div>

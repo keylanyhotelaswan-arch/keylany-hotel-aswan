@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { X } from "lucide-react";
+import { AuthenticHotelImage, ScrollReveal } from "@/components/ui/MotionPrimitives";
 import {
   pickLocalized,
   type TranslationBundle,
@@ -44,36 +45,37 @@ export function GalleryClient({
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((img) => {
+        {visible.map((img, idx) => {
           const title = pickLocalized(img.title, locale);
           return (
-            <button
-              key={img.id}
-              type="button"
-              onClick={() => setSelected(img)}
-              className="card-hotel group overflow-hidden text-start hover:shadow-elevated"
-            >
-              <div className="relative aspect-[16/10] w-full bg-sand-100 overflow-hidden">
-                <img
-                  src={img.imageUrl}
-                  alt={pickLocalized(img.alt, locale, title)}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                {img.isPlaceholder && (
-                  <span className="absolute bottom-2.5 start-2.5 rounded-full bg-navy-900/80 px-2.5 py-1 text-[11px] font-medium text-gold-200">
-                    {t.common.replaceablePlaceholder}
+            <ScrollReveal key={img.id} delayMs={Math.min(idx * 40, 240)}>
+              <button
+                type="button"
+                onClick={() => setSelected(img)}
+                className="card-hotel group w-full overflow-hidden text-start hover:-translate-y-1 hover:border-gold-400 hover:shadow-elevated"
+              >
+                <div className="relative aspect-[16/10] w-full bg-sand-100 overflow-hidden">
+                  <AuthenticHotelImage
+                    src={img.imageUrl}
+                    alt={pickLocalized(img.alt, locale, title)}
+                    zoomOnHover
+                  />
+                  {img.isPlaceholder && (
+                    <span className="absolute bottom-2.5 start-2.5 rounded-full bg-navy-900/80 px-2.5 py-1 text-[11px] font-medium text-gold-200">
+                      {t.common.replaceablePlaceholder}
+                    </span>
+                  )}
+                </div>
+                <div className="p-4">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-gold-600">
+                    {img.category}
                   </span>
-                )}
-              </div>
-              <div className="p-4">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-gold-600">
-                  {img.category}
-                </span>
-                <p className="mt-1 text-sm font-semibold text-navy-900">
-                  {title}
-                </p>
-              </div>
-            </button>
+                  <p className="mt-1 text-sm font-semibold text-navy-900">
+                    {title}
+                  </p>
+                </div>
+              </button>
+            </ScrollReveal>
           );
         })}
       </div>
@@ -84,7 +86,7 @@ export function GalleryClient({
           onClick={() => setSelected(null)}
         >
           <div
-            className="relative max-w-4xl w-full rounded-2xl bg-white p-4 shadow-2xl"
+            className="animate-modal-enter relative max-w-4xl w-full rounded-2xl bg-white p-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button

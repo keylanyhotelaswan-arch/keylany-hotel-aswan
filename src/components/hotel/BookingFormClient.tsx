@@ -42,6 +42,7 @@ export function BookingFormClient({
   initialRoomId,
   initialArrival,
   initialDeparture,
+  initialAdults,
 }: {
   rooms: RoomType[];
   locale: Locale;
@@ -49,6 +50,7 @@ export function BookingFormClient({
   initialRoomId?: string;
   initialArrival?: string;
   initialDeparture?: string;
+  initialAdults?: number;
 }) {
   const { nationality } = useNationality();
   const initialDates = useMemo(
@@ -65,9 +67,11 @@ export function BookingFormClient({
   );
   const [arrivalDate, setArrivalDate] = useState(initialDates.arr);
   const [departureDate, setDepartureDate] = useState(initialDates.dep);
-  const [adults, setAdults] = useState(() =>
-    matchedInitialRoom ? Math.min(2, matchedInitialRoom.maxOccupancy) : 1
-  );
+  const [adults, setAdults] = useState(() => {
+    const cap = matchedInitialRoom?.maxOccupancy ?? 7;
+    if (initialAdults && initialAdults >= 1) return Math.min(initialAdults, cap);
+    return matchedInitialRoom ? Math.min(2, cap) : 1;
+  });
   const [children, setChildren] = useState(0);
   const [coupleSharedBed, setCoupleSharedBed] = useState(false);
   const [roomsCount, setRoomsCount] = useState(1);

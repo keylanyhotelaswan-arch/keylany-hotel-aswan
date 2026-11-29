@@ -25,7 +25,7 @@ export function FloatingContactActions({
   return (
     <div
       data-testid="floating-contact-actions"
-      className="fixed bottom-4 end-4 z-40 flex flex-col gap-2.5 sm:flex-row"
+      className="fixed bottom-[4.25rem] end-3 z-40 flex flex-col gap-2 md:bottom-5 md:end-5 md:flex-row"
     >
       <a
         href={`tel:${profile.phone.replace(/\s+/g, "")}`}

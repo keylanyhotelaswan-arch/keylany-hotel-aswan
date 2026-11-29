@@ -14,8 +14,11 @@ import {
 } from "lucide-react";
 import { AccommodationSuiteSection } from "@/components/hotel/AccommodationSuiteSection";
 import { GuestReviewsSection } from "@/components/hotel/GuestReviewsSection";
+import { QuickBookingBar } from "@/components/hotel/QuickBookingBar";
+import { AuthenticHotelImage, ScrollReveal } from "@/components/ui/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/primitives";
 import { VERIFIED_FACILITY_KEYS } from "@/config/hotel";
+import { buildRoomInquiryWhatsAppUrl } from "@/features/booking/whatsapp";
 import {
   getPublishedSiteContent,
   getSiteContentVersionById,
@@ -155,15 +158,37 @@ export default async function HomePage({
 
           <div className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-2xl border border-gold-400/30 bg-navy-800 shadow-elevated">
-              <img
-                src={cms.heroImageUrl || "/images/hotel/hero-placeholder.svg"}
-                alt={profile.name}
-                className="aspect-[16/10] w-full object-cover"
-              />
-              <div className="border-t border-white/10 bg-navy-950/75 px-4 py-2.5 text-xs text-sand-200">
+              <div className="aspect-[16/10] w-full">
+                <AuthenticHotelImage
+                  src={cms.heroImageUrl || "/images/hotel/hero-placeholder.svg"}
+                  alt={profile.name}
+                  priority
+                />
+              </div>
+              <div className="border-t border-white/10 bg-navy-950/80 px-4 py-2.5 text-xs text-sand-200">
                 {t.hero.placeholderNotice}
               </div>
             </div>
+          </div>
+
+          <div className="lg:col-span-12 space-y-4">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-xs">
+              {[
+                locale === "ar" ? "أفضل سعر حجز مباشر" : "Best Direct Rate",
+                locale === "ar" ? "موقع مركزي بوسط البلد أسوان" : "Central Downtown Aswan Location",
+                locale === "ar" ? "تأكيد فوري عبر الاستقبال" : "Instant Reception Confirmation",
+                locale === "ar" ? "واي فاي مجاني وتكييف" : "Free Wi-Fi & Air Conditioning",
+              ].map((badge) => (
+                <span
+                  key={badge}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/35 bg-navy-950/60 px-3 py-1 font-medium text-gold-200 backdrop-blur-sm"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 text-gold-400 shrink-0" />
+                  {badge}
+                </span>
+              ))}
+            </div>
+            <QuickBookingBar rooms={rooms} locale={locale} />
           </div>
         </div>
         <div className="nubian-frieze opacity-90" aria-hidden="true" />
@@ -184,54 +209,87 @@ export default async function HomePage({
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {rooms.map((room) => {
+            {rooms.map((room, idx) => {
               const name = pickLocalized(room.names, locale);
               const shortDesc = pickLocalized(room.shortDescriptions, locale);
               const beds = pickLocalized(room.bedConfigs, locale);
               const img = room.images[0];
+              const isAr = locale === "ar";
+              const waRoomHref = buildRoomInquiryWhatsAppUrl({
+                roomName: name,
+                locale,
+                priceEgp: room.defaultPriceEgp,
+                priceUsd: room.defaultPriceUsd,
+              });
               return (
-                <article
-                  key={room.id}
-                  className="card-hotel flex flex-col overflow-hidden hover:shadow-elevated"
-                >
-                  <div className="relative aspect-[16/10] bg-sand-100">
-                    <img
-                      src={img?.imageUrl || "/images/rooms/room-placeholder.svg"}
-                      alt={name}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-serif text-2xl font-semibold text-navy-900">
-                      {name}
-                    </h3>
-                    <p className="mt-2 text-sm text-slate-600">{shortDesc}</p>
-                    <div className="mt-4 flex items-center justify-between border-t border-sand-200 pt-4 text-xs text-slate-700 gap-2">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Users className="h-4 w-4 text-gold-600 shrink-0" />
-                        {formatRoomCapacityLabel(room, locale, t)}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <BedDouble className="h-4 w-4 text-gold-600 shrink-0" />
-                        {beds}
+                <ScrollReveal key={room.id} delayMs={Math.min(idx * 70, 320)}>
+                  <article className="card-hotel group h-full flex flex-col overflow-hidden hover:-translate-y-1 hover:border-gold-400 hover:shadow-elevated">
+                    <div className="relative aspect-[16/10] bg-sand-100 overflow-hidden">
+                      <AuthenticHotelImage
+                        src={img?.imageUrl || "/images/rooms/room-placeholder.svg"}
+                        alt={name}
+                        zoomOnHover
+                      />
+                      <span className="absolute top-2.5 start-2.5 inline-flex items-center gap-1 rounded-full bg-navy-900/90 px-2.5 py-1 text-[10px] font-bold text-gold-300 shadow-sm backdrop-blur-sm">
+                        <ShieldCheck className="h-3 w-3" />
+                        {isAr ? "أفضل سعر مباشر" : "Best Direct Rate"}
                       </span>
                     </div>
-                    <div className="mt-5 flex gap-2.5">
-                      <Link
-                        href={`/rooms/${room.slug}`}
-                        className="btn-outline flex-1 !py-2 !text-xs text-center"
-                      >
-                        {t.rooms.viewDetails}
-                      </Link>
-                      <Link
-                        href={`/booking?room=${room.id}`}
-                        className="btn-primary flex-1 !py-2 !text-xs text-center"
-                      >
-                        {t.nav.bookNow}
-                      </Link>
+                    <div className="flex flex-1 flex-col p-6">
+                      <h3 className="font-serif text-2xl font-semibold text-navy-900">
+                        {name}
+                      </h3>
+                      <p className="mt-2 text-sm text-charcoal-700">{shortDesc}</p>
+                      <div className="mt-4 flex items-center justify-between border-t border-sand-200 pt-4 text-xs text-slate-700 gap-2">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Users className="h-4 w-4 text-gold-600 shrink-0" />
+                          {formatRoomCapacityLabel(room, locale, t)}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <BedDouble className="h-4 w-4 text-gold-600 shrink-0" />
+                          {beds}
+                        </span>
+                      </div>
+
+                      <div className="mt-4 flex items-center justify-between rounded-xl border border-gold-200 bg-gold-50/70 px-3.5 py-2 text-xs">
+                        <span className="font-semibold text-navy-900">
+                          {isAr ? "السعر / ليلة" : "Rate / Night"}
+                        </span>
+                        <div className="flex items-center gap-1.5 font-bold text-navy-900" dir="ltr">
+                          <span>{formatMoney(room.defaultPriceEgp, "EGP", locale)}</span>
+                          <span className="text-slate-400">|</span>
+                          <span className="text-gold-700">
+                            {formatMoney(room.defaultPriceUsd, "USD", locale)}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 grid grid-cols-2 gap-2">
+                        <Link
+                          href={`/rooms/${room.slug}`}
+                          className="btn-outline !py-2 !text-xs text-center"
+                        >
+                          {t.rooms.viewDetails}
+                        </Link>
+                        <Link
+                          href={`/booking?room=${room.id}`}
+                          className="btn-primary !py-2 !text-xs text-center"
+                        >
+                          {t.nav.bookNow}
+                        </Link>
+                        <a
+                          href={waRoomHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          {isAr ? "احجز عبر واتساب" : "Book via WhatsApp"}
+                        </a>
+                      </div>
                     </div>
-                  </div>
-                </article>
+                  </article>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -255,24 +313,26 @@ export default async function HomePage({
           />
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {VERIFIED_FACILITY_KEYS.map((key) => {
+            {VERIFIED_FACILITY_KEYS.map((key, idx) => {
               const item = t.facilities[key];
               return (
-                <div key={key} className="card-hotel p-6 space-y-2.5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-900 text-gold-400">
-                    {key === "free_wifi" ? (
-                      <Wifi className="h-5 w-5" />
-                    ) : key === "central_location" ? (
-                      <MapPin className="h-5 w-5" />
-                    ) : (
-                      <Sparkles className="h-5 w-5" />
-                    )}
+                <ScrollReveal key={key} delayMs={Math.min(idx * 50, 250)}>
+                  <div className="card-hotel h-full p-6 space-y-2.5 hover:-translate-y-1 hover:border-gold-300 hover:shadow-elevated">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-900 text-gold-400">
+                      {key === "free_wifi" ? (
+                        <Wifi className="h-5 w-5" />
+                      ) : key === "central_location" ? (
+                        <MapPin className="h-5 w-5" />
+                      ) : (
+                        <Sparkles className="h-5 w-5" />
+                      )}
+                    </div>
+                    <h3 className="text-base font-semibold text-navy-900">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-charcoal-700">{item.desc}</p>
                   </div>
-                  <h3 className="text-base font-semibold text-navy-900">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-slate-600">{item.desc}</p>
-                </div>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -331,39 +391,38 @@ export default async function HomePage({
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredTours.map((tour) => (
-              <div
-                key={tour.id}
-                className="rounded-2xl border border-white/10 bg-navy-800/70 p-5 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-gold-300">
-                    {tour.category === "sightseeing"
-                      ? t.tours.sightseeingTitle
-                      : t.tours.transfersTitle}
-                  </span>
-                  <h3 className="mt-1 font-serif text-xl font-semibold text-white">
-                    {pickLocalized(tour.titles, locale)}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-sand-200/80">
-                    {pickLocalized(tour.descriptions, locale)}
-                  </p>
-                </div>
-                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-                  <span className="text-base font-bold text-gold-300">
-                    {formatMoney(tour.price, tour.currency, locale)}{" "}
-                    <span className="text-xs font-normal text-sand-200">
-                      / {pickLocalized(tour.pricingUnit, locale)}
+            {featuredTours.map((tour, idx) => (
+              <ScrollReveal key={tour.id} delayMs={Math.min(idx * 65, 300)}>
+                <div className="rounded-2xl border border-white/10 bg-navy-800/75 p-5 h-full flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-gold-400/50 hover:shadow-elevated">
+                  <div>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-gold-300">
+                      {tour.category === "sightseeing"
+                        ? t.tours.sightseeingTitle
+                        : t.tours.transfersTitle}
                     </span>
-                  </span>
-                  <Link
-                    href={`/tours/${tour.slug}`}
-                    className="text-xs font-semibold text-white hover:text-gold-300"
-                  >
-                    {locale === "ar" ? "عرض التفاصيل والحجز" : "Details & Book"} →
-                  </Link>
+                    <h3 className="mt-1 font-serif text-xl font-semibold text-white">
+                      {pickLocalized(tour.titles, locale)}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-sand-200/80">
+                      {pickLocalized(tour.descriptions, locale)}
+                    </p>
+                  </div>
+                  <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
+                    <span className="text-base font-bold text-gold-300">
+                      {formatMoney(tour.price, tour.currency, locale)}{" "}
+                      <span className="text-xs font-normal text-sand-200">
+                        / {pickLocalized(tour.pricingUnit, locale)}
+                      </span>
+                    </span>
+                    <Link
+                      href={`/tours/${tour.slug}`}
+                      className="text-xs font-semibold text-white hover:text-gold-300"
+                    >
+                      {locale === "ar" ? "عرض التفاصيل والحجز" : "Details & Book"} →
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

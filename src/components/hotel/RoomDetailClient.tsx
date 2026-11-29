@@ -10,12 +10,15 @@ import {
   ChevronLeft,
   ChevronRight,
   Maximize2,
+  MessageCircle,
   Share2,
   Users,
   X,
 } from "lucide-react";
 import { NationalitySelector } from "@/components/hotel/NationalitySelector";
 import { useNationality } from "@/components/layout/NationalityContext";
+import { AuthenticHotelImage } from "@/components/ui/MotionPrimitives";
+import { buildRoomInquiryWhatsAppUrl } from "@/features/booking/whatsapp";
 import {
   formatMoney,
   pickLocalized,
@@ -81,10 +84,11 @@ export function RoomDetailClient({
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-7">
           <div className="group relative aspect-[16/10] overflow-hidden bg-sand-100 pharaonic-gallery-frame">
-            <img
+            <AuthenticHotelImage
               src={activeImage.imageUrl}
               alt={pickLocalized(activeImage.alt, locale, name)}
-              className="h-full w-full object-cover"
+              priority
+              zoomOnHover
             />
             {images.length > 1 && (
               <>
@@ -129,16 +133,15 @@ export function RoomDetailClient({
                   key={img.id}
                   type="button"
                   onClick={() => setSelectedIdx(idx)}
-                  className={`aspect-[16/10] overflow-hidden rounded-xl border-2 transition ${
+                  className={`aspect-[16/10] overflow-hidden rounded-xl border-2 transition-all duration-200 ${
                     selectedIdx === idx
                       ? "border-gold-500 ring-2 ring-gold-300"
                       : "border-sand-200 opacity-80 hover:opacity-100"
                   }`}
                 >
-                  <img
+                  <AuthenticHotelImage
                     src={img.imageUrl}
                     alt={pickLocalized(img.alt, locale, name)}
-                    className="h-full w-full object-cover bg-sand-100"
                   />
                 </button>
               ))}
@@ -254,6 +257,20 @@ export function RoomDetailClient({
               >
                 {t.rooms.requestBooking}
               </Link>
+              <a
+                href={buildRoomInquiryWhatsAppUrl({
+                  roomName: name,
+                  locale,
+                  priceEgp: room.defaultPriceEgp,
+                  priceUsd: room.defaultPriceUsd,
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500"
+              >
+                <MessageCircle className="h-4 w-4" />
+                {locale === "ar" ? "احجز عبر واتساب" : "Book via WhatsApp"}
+              </a>
               <button
                 type="button"
                 onClick={() => {
@@ -298,7 +315,7 @@ export function RoomDetailClient({
           onClick={() => setLightboxOpen(false)}
         >
           <div
-            className="relative max-w-5xl w-full rounded-2xl bg-white p-4 shadow-2xl space-y-3"
+            className="animate-modal-enter relative max-w-5xl w-full rounded-2xl bg-white p-4 shadow-2xl space-y-3"
             onClick={(e) => e.stopPropagation()}
           >
             <button
