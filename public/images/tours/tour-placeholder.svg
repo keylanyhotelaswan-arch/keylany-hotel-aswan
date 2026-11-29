@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" fill="none">
+  <rect width="960" height="640" fill="#0F1E36"/>
+  <rect x="28" y="28" width="904" height="584" rx="12" stroke="#C69C4D" stroke-opacity="0.4" stroke-width="1.5"/>
+  <polygon points="480,175 565,315 395,315" fill="none" stroke="#C69C4D" stroke-width="2.2"/>
+  <circle cx="480" cy="240" r="18" stroke="#D8B467" stroke-width="2"/>
+  <path d="M260 355 Q 480 320 700 355" stroke="#C69C4D" stroke-opacity="0.5" stroke-width="2" fill="none"/>
+  <text x="480" y="410" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#FFFFFF">Aswan Tour &amp; Nile Transfer</text>
+  <text x="480" y="442" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" fill="#D8B467" letter-spacing="1.5">REPLACEABLE PLACEHOLDER — UPLOAD TOUR PHOTO IN ADMIN</text>
+</svg>

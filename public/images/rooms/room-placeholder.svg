@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" fill="none">
+  <rect width="960" height="640" fill="#F6F1E7"/>
+  <rect x="28" y="28" width="904" height="584" rx="12" stroke="#C69C4D" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="360" y="195" width="240" height="145" rx="10" fill="#FFFFFF" stroke="#0F1E36" stroke-opacity="0.2" stroke-width="2"/>
+  <rect x="382" y="218" width="84" height="44" rx="6" fill="#EAE0CE"/>
+  <rect x="494" y="218" width="84" height="44" rx="6" fill="#EAE0CE"/>
+  <rect x="372" y="274" width="216" height="52" rx="6" fill="#0F1E36" fill-opacity="0.08"/>
+  <text x="480" y="395" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#0F1E36">Keylany Hotel Room Photo</text>
+  <text x="480" y="428" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#856123" letter-spacing="1.5">REPLACEABLE PLACEHOLDER — UPLOAD REAL PHOTO IN ADMIN</text>
+</svg>
