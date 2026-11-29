@@ -79,7 +79,7 @@ export function VideoHeroSection({
           preload="metadata"
           onLoadedData={() => setVideoReady(true)}
           onCanPlay={() => setVideoReady(true)}
-          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-200 ${
             videoReady ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -109,7 +109,7 @@ export function VideoHeroSection({
               <Link
                 href="/booking"
                 data-testid="hero-oversized-book-cta"
-                className="hero-cta-glow inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-[#C59B27] px-8 py-4 text-lg md:text-xl font-extrabold text-[#0F2942] shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"
+                className="hero-cta-glow inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-[#C59B27] px-8 py-4 text-lg md:text-xl font-extrabold text-[#0F2942] shadow-2xl transition-transform duration-200 hover:scale-[1.03] hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"
               >
                 <span>{t.hero.ctaPrimary}</span>
                 <CtaIcon className="h-5 w-5 shrink-0" />

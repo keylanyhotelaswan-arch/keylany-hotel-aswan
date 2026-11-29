@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 
 export function ScrollReveal({
   children,
-  delayMs = 0,
   className = "",
 }: {
   children: React.ReactNode;
@@ -36,7 +35,7 @@ export function ScrollReveal({
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.01, rootMargin: "120px 0px" }
     );
 
     observer.observe(el);
@@ -46,7 +45,6 @@ export function ScrollReveal({
   return (
     <div
       ref={ref}
-      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
       className={`reveal-up ${visible ? "is-visible" : ""} ${className}`}
     >
       {children}
@@ -55,8 +53,8 @@ export function ScrollReveal({
 }
 
 /**
- * Displays authentic, unaltered hotel photography with zero artificial filters
- * or distortions and never leaves SSR/cached images hidden behind skeletons.
+ * Displays authentic, unaltered hotel photography with GPU-accelerated hover
+ * transitions and native lazy-loading without continuous shimmer repaints.
  */
 export function AuthenticHotelImage({
   src,
@@ -64,42 +62,29 @@ export function AuthenticHotelImage({
   className = "",
   zoomOnHover = false,
   priority = false,
+  width,
+  height,
 }: {
   src: string;
   alt: string;
   className?: string;
   zoomOnHover?: boolean;
   priority?: boolean;
+  width?: number;
+  height?: number;
 }) {
-  const imgRef = useRef<HTMLImageElement | null>(null);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth > 0) {
-      setLoaded(true);
-    }
-  }, [src]);
-
   return (
     <div className="relative h-full w-full overflow-hidden bg-sand-100">
-      {!loaded && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-br from-sand-100 via-sand-200/70 to-sand-100"
-        />
-      )}
       <img
-        ref={imgRef}
         src={src}
         alt={alt}
+        width={width}
+        height={height}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
-        onLoad={() => setLoaded(true)}
-        onError={() => setLoaded(true)}
-        className={`relative z-[1] h-full w-full object-cover ${
+        className={`h-full w-full object-cover object-center ${
           zoomOnHover
-            ? "transition-transform duration-500 ease-out group-hover:scale-105"
+            ? "transition-transform duration-200 ease-out group-hover:scale-[1.03]"
             : ""
         } ${className}`}
       />

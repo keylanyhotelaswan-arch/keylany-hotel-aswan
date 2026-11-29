@@ -120,76 +120,108 @@ export default async function HomePage({
       />
 
       {/* Unified Journey Anchor Navigation Strip */}
-      <div className="border-b border-sand-200 bg-white/95 py-3 shadow-sm">
-        <div className="container-hotel flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-bold">
+      <nav
+        aria-label="Section Quick Jump"
+        className="border-b border-sand-200 bg-white py-3.5 shadow-sm"
+      >
+        <div className="container-hotel flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold">
           <a
             href="#about"
-            className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition hover:border-gold-400 hover:bg-gold-50"
+            className="rounded-full border border-gold-300/70 bg-gold-50/70 px-4 py-1.5 text-navy-900 transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-gold-100"
           >
             {about.anchors.about}
           </a>
           <a
             href="#rooms"
-            className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition hover:border-gold-400 hover:bg-gold-50"
+            className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-50"
           >
             {about.anchors.rooms}
           </a>
           <a
             href="#stay-policies"
-            className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition hover:border-gold-400 hover:bg-gold-50"
+            className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-50"
           >
             {about.anchors.policies}
           </a>
           <a
             href="#social"
-            className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition hover:border-gold-400 hover:bg-gold-50"
+            className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-50"
           >
             {about.anchors.social}
           </a>
           <a
             href="#location"
-            className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition hover:border-gold-400 hover:bg-gold-50"
+            className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-50"
           >
             {about.anchors.location}
           </a>
         </div>
-      </div>
+      </nav>
 
       {/* 2. About Keylany Hotel Aswan (#about) */}
       <section id="about" className="section-padding bg-white">
-        <div className="container-hotel grid gap-10 lg:grid-cols-12 lg:items-center">
-          <ScrollReveal className="space-y-5 lg:col-span-6">
+        <div className="container-hotel grid gap-8 lg:gap-12 lg:grid-cols-12 lg:items-center">
+          <ScrollReveal className="space-y-6 lg:col-span-7">
             <SectionHeading
               eyebrow={about.eyebrow}
               title={about.title}
               subtitle={about.body}
             />
-            <div className="grid gap-3 sm:grid-cols-3 pt-2 text-xs">
-              <div className="rounded-xl border border-sand-200 bg-sand-50 p-3.5 space-y-1">
-                <MapPin className="h-4 w-4 text-gold-600" />
-                <div className="font-bold text-navy-900">{about.locationLabel}</div>
-                <div className="text-charcoal-700">{about.locationValue}</div>
-              </div>
-              <div className="rounded-xl border border-sand-200 bg-sand-50 p-3.5 space-y-1">
-                <Building2 className="h-4 w-4 text-gold-600" />
-                <div className="font-bold text-navy-900">{about.unitsLabel}</div>
-                <div className="text-charcoal-700">{about.unitsValue}</div>
-              </div>
-              <div className="rounded-xl border border-sand-200 bg-sand-50 p-3.5 space-y-1">
-                <Clock className="h-4 w-4 text-gold-600" />
-                <div className="font-bold text-navy-900">{about.checkTimesLabel}</div>
-                <div className="text-charcoal-700" dir="ltr">
-                  {profile.checkIn} / {profile.checkOut}
+            <div className="grid gap-4 sm:grid-cols-3 pt-2 items-stretch">
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-sand-200 bg-sand-50/85 p-4 sm:p-5 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:border-gold-400">
+                <div className="space-y-2.5">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gold-100 text-gold-700">
+                    <MapPin className="h-4 w-4 shrink-0" />
+                  </span>
+                  <div className="text-xs sm:text-sm font-bold text-navy-900">
+                    {about.locationLabel}
+                  </div>
                 </div>
+                <p className="mt-2 text-xs leading-relaxed text-charcoal-700">
+                  {about.locationValue}
+                </p>
+              </div>
+
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-sand-200 bg-sand-50/85 p-4 sm:p-5 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:border-gold-400">
+                <div className="space-y-2.5">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gold-100 text-gold-700">
+                    <Building2 className="h-4 w-4 shrink-0" />
+                  </span>
+                  <div className="text-xs sm:text-sm font-bold text-navy-900">
+                    {about.unitsLabel}
+                  </div>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-charcoal-700">
+                  {about.unitsValue}
+                </p>
+              </div>
+
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-sand-200 bg-sand-50/85 p-4 sm:p-5 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:border-gold-400">
+                <div className="space-y-2.5">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gold-100 text-gold-700">
+                    <Clock className="h-4 w-4 shrink-0" />
+                  </span>
+                  <div className="text-xs sm:text-sm font-bold text-navy-900">
+                    {about.checkTimesLabel}
+                  </div>
+                </div>
+                <p
+                  className="mt-2 text-xs font-bold text-navy-900"
+                  dir="ltr"
+                >
+                  {profile.checkIn} / {profile.checkOut}
+                </p>
               </div>
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delayMs={100} className="lg:col-span-6">
-            <div className="aspect-[16/10] w-full overflow-hidden pharaonic-gallery-frame">
+          <ScrollReveal className="lg:col-span-5">
+            <div className="group mx-auto w-full max-w-md lg:max-w-none aspect-[4/5] overflow-hidden rounded-2xl border border-gold-300/70 bg-sand-100 shadow-[0_18px_42px_-16px_rgba(15,41,66,0.22)] ring-1 ring-gold-400/20">
               <AuthenticHotelImage
-                src="/images/uploads/reception/1795735577545-ea481674.jpeg"
+                src="/images/uploads/reception/about-lobby-lounge.jpg"
                 alt={profile.name}
+                width={720}
+                height={960}
                 zoomOnHover
               />
             </div>
@@ -230,6 +262,8 @@ export default async function HomePage({
                       <AuthenticHotelImage
                         src={img?.imageUrl || "/images/rooms/room-placeholder.svg"}
                         alt={name}
+                        width={800}
+                        height={500}
                         zoomOnHover
                       />
                       <span className="absolute top-2.5 start-2.5 z-[2] inline-flex items-center gap-1 rounded-full bg-navy-900/90 px-2.5 py-1 text-[10px] font-bold text-gold-300 shadow-sm backdrop-blur-sm">

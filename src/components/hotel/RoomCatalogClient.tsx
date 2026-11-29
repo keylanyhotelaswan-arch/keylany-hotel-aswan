@@ -145,6 +145,8 @@ export function RoomCatalogClient({
                     <AuthenticHotelImage
                       src={primaryImg?.imageUrl || "/images/rooms/room-placeholder.svg"}
                       alt={pickLocalized(primaryImg?.alt, locale, name)}
+                      width={800}
+                      height={500}
                       zoomOnHover
                     />
                     <div className="absolute top-2.5 start-2.5 inline-flex items-center gap-1 rounded-full bg-navy-900/90 px-2.5 py-1 text-[10px] font-bold text-gold-300 shadow-sm backdrop-blur-sm">

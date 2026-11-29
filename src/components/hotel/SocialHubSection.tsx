@@ -94,12 +94,12 @@ export function SocialHubSection({ locale }: { locale: Locale }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid={`social-hub-${card.key}`}
-                className={`group flex h-full flex-col justify-between rounded-2xl border border-sand-200 bg-white/80 p-5 shadow-card backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:shadow-elevated ${card.borderHover}`}
+                className={`group flex h-full flex-col justify-between rounded-2xl border border-sand-200 bg-white p-5 shadow-card transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-elevated ${card.borderHover}`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div
-                      className={`flex h-11 w-11 items-center justify-center rounded-xl ${card.iconBg} transition-transform duration-300 group-hover:scale-105`}
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl ${card.iconBg} transition-transform duration-200 group-hover:scale-105`}
                     >
                       {card.icon}
                     </div>

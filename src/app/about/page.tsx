@@ -43,12 +43,16 @@ export default async function AboutPage() {
               </Link>
             </div>
           </div>
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-sand-200 bg-sand-100 shadow-card">
+          <div className="lg:col-span-5">
+            <div className="mx-auto max-w-md lg:max-w-none overflow-hidden rounded-2xl border border-gold-300/60 bg-sand-100 shadow-lg">
               <img
-                src="/images/uploads/reception/1795735577545-ea481674.jpeg"
+                src="/images/uploads/reception/about-lobby-lounge.jpg"
                 alt={profile.name}
-                className="aspect-[16/10] w-full object-cover"
+                width={720}
+                height={960}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/5] w-full object-cover object-center"
               />
             </div>
           </div>
