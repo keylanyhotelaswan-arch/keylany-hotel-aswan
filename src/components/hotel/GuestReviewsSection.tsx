@@ -3,6 +3,7 @@ import { Star } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/primitives";
 import { pickLocalized } from "@/features/localization/dictionary";
+import { getUiCopy } from "@/features/localization/ui-copy";
 import type { GuestReview, Locale } from "@/types/hotel";
 
 export function GuestReviewsSection({
@@ -14,30 +15,7 @@ export function GuestReviewsSection({
 }) {
   if (reviews.length === 0) return null;
 
-  const eyebrow =
-    locale === "ar"
-      ? "آراء ضيوفنا"
-      : locale === "it"
-        ? "Recensioni Ospiti"
-        : locale === "es"
-          ? "Opiniones"
-          : "Guest Voices";
-  const title =
-    locale === "ar"
-      ? "تقييمات نزلاء فندق الكيلاني"
-      : locale === "it"
-        ? "Esperienze Verificate dei Nostri Ospiti"
-        : locale === "es"
-          ? "Experiencias Verificadas de Huéspedes"
-          : "Verified Guest Experiences";
-  const subtitle =
-    locale === "ar"
-      ? "تجارب وانطباعات حقيقية لنزلائنا في وسط مدينة أسوان."
-      : locale === "it"
-        ? "Feedback autentici di chi ha soggiornato nel cuore di Assuan."
-        : locale === "es"
-          ? "Comentarios reales de huéspedes que se alojaron en el centro de Asuán."
-          : "Genuine feedback from guests who stayed with us in Downtown Aswan.";
+  const { eyebrow, title, subtitle } = getUiCopy(locale).reviews;
 
   return (
     <section className="section-padding bg-sand-50 border-t border-sand-200">

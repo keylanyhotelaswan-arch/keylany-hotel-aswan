@@ -4,8 +4,10 @@ import {
   BedDouble,
   Building2,
   Clock,
+  ExternalLink,
   MapPin,
   MessageCircle,
+  Phone,
   ShieldCheck,
   Sparkles,
   Users,
@@ -13,10 +15,15 @@ import {
 } from "lucide-react";
 import { AccommodationSuiteSection } from "@/components/hotel/AccommodationSuiteSection";
 import { GuestReviewsSection } from "@/components/hotel/GuestReviewsSection";
+import { SocialHubSection } from "@/components/hotel/SocialHubSection";
 import { VideoHeroSection } from "@/components/hotel/VideoHeroSection";
 import { AuthenticHotelImage, ScrollReveal } from "@/components/ui/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/primitives";
-import { VERIFIED_FACILITY_KEYS } from "@/config/hotel";
+import {
+  OFFICIAL_BOOKING_COM_URL,
+  OFFICIAL_LANDLINE,
+  VERIFIED_FACILITY_KEYS,
+} from "@/config/hotel";
 import {
   getPublishedSiteContent,
   getSiteContentVersionById,
@@ -28,14 +35,15 @@ import {
   formatMoney,
   pickLocalized,
 } from "@/features/localization/dictionary";
+import { getHomeCopy } from "@/features/localization/home-copy";
 import {
   getServerLocale,
   getTranslations,
 } from "@/features/localization/server";
+import { getUiCopy } from "@/features/localization/ui-copy";
 import { formatRoomCapacityLabel } from "@/features/rooms/capacity-display";
 import { listRooms } from "@/features/rooms/service";
 import { getCurrentStaff } from "@/lib/auth";
-import type { Locale } from "@/types/hotel";
 
 export const dynamic = "force-dynamic";
 
@@ -44,24 +52,10 @@ export async function generateMetadata(): Promise<Metadata> {
     getServerLocale(),
     getSeoOverride("/").catch(() => null),
   ]);
-  const title =
-    (seo && pickLocalized(seo.title, locale)) ||
-    (locale === "ar"
-      ? "فندق الكيلاني أسوان | إقامة مريحة في قلب وسط البلد"
-      : locale === "it"
-        ? "Keylany Hotel Aswan | Hotel nel Centro di Assuan, Egitto"
-        : locale === "es"
-          ? "Keylany Hotel Aswan | Hotel en el Centro de Asuán, Egipto"
-          : "Keylany Hotel Aswan | Hotel in Aswan Downtown, Egypt");
+  const homeCopy = getHomeCopy(locale);
+  const title = (seo && pickLocalized(seo.title, locale)) || homeCopy.seoTitle;
   const description =
-    (seo && pickLocalized(seo.description, locale)) ||
-    (locale === "ar"
-      ? "فندق الكيلاني أسوان يقدم غرفاً مريحة وخدمات مميزة في الشارع الجديد بوسط مدينة أسوان أمام صيدلية المناهري مع حجز مباشر وأفضل الأسعار."
-      : locale === "it"
-        ? "Keylany Hotel Aswan offre 25 camere climatizzate nel cuore di Assuan su Al-Share' Al-Jadeed davanti alla Farmacia Al-Manahry."
-        : locale === "es"
-          ? "Keylany Hotel Aswan ofrece 25 habitaciones con aire acondicionado en el centro de Asuán en Al-Share' Al-Jadeed frente a la Farmacia Al-Manahry."
-          : "Keylany Hotel Aswan offers 25 comfortable air-conditioned rooms on Al-Share' Al-Jadeed opposite Al-Manahry Pharmacy in Downtown Aswan.");
+    (seo && pickLocalized(seo.description, locale)) || homeCopy.seoDesc;
   const kwRaw = seo ? pickLocalized(seo.keywords, locale) : "";
   return {
     title,
@@ -71,110 +65,6 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: { canonical: seo?.canonicalUrl || "/" },
   };
 }
-
-const ABOUT_COPY: Record<
-  Locale,
-  {
-    eyebrow: string;
-    title: string;
-    body: string;
-    locationLabel: string;
-    locationValue: string;
-    unitsLabel: string;
-    unitsValue: string;
-    checkTimesLabel: string;
-    anchors: { about: string; rooms: string; policies: string; location: string };
-    directRateLabel: string;
-    bestRateBadge: string;
-    bookViaWa: string;
-    stayRulesHighlight: string;
-  }
-> = {
-  ar: {
-    eyebrow: "عن فندق الكيلاني أسوان",
-    title: "ضيافة أصيلة وراحة فندقية في الشارع الجديد بأسوان",
-    body: "يقع فندق الكيلاني – أسوان في قلب وسط البلد (الشارع الجديد – أمام صيدلية المناهري)، ويضم 25 وحدة فندقية متنوعة مكيّفة بحمامات خاصة، مع استقبال يعمل 24 ساعة وتنظيف يومي وسهولة الوصول لكورنيش النيل ومحطة القطار.",
-    locationLabel: "العنوان المميز",
-    locationValue: "الشارع الجديد – أمام صيدلية المناهري، وسط البلد، أسوان",
-    unitsLabel: "الغرف والأجنحة",
-    unitsValue: "25 غرفة وجناحاً (حتى 69 نزيلاً)",
-    checkTimesLabel: "مواعيد الدخول والمغادرة",
-    anchors: {
-      about: "عن الفندق",
-      rooms: "الغرف والأجنحة",
-      policies: "نظام التسكين",
-      location: "الموقع",
-    },
-    directRateLabel: "السعر المباشر / ليلة",
-    bestRateBadge: "أفضل سعر مباشر",
-    bookViaWa: "احجز عبر واتساب",
-    stayRulesHighlight:
-      "موعد الدخول (Check-in) الساعة 1:00 PM والمغادرة (Check-out) الساعة 11:00 AM، مع تأكيد الحجز مباشرة عبر الاستقبال.",
-  },
-  en: {
-    eyebrow: "About Keylany Hotel Aswan",
-    title: "Authentic Aswan Hospitality on Al-Share' Al-Jadeed",
-    body: "Ideally positioned on Al-Share' Al-Jadeed opposite Al-Manahry Pharmacy in Downtown Aswan, Keylany Hotel Aswan offers 25 clean, air-conditioned rooms and family suites with private bathrooms, 24-hour reception care, and effortless walking access to the Nile Corniche and Aswan Train Station.",
-    locationLabel: "Prime Address",
-    locationValue: "Al-Share' Al-Jadeed, opposite Al-Manahry Pharmacy, Downtown Aswan",
-    unitsLabel: "Inventory",
-    unitsValue: "25 Rooms & Suites (up to 69 guests)",
-    checkTimesLabel: "Check-in & Check-out",
-    anchors: {
-      about: "About Hotel",
-      rooms: "Rooms & Suites",
-      policies: "Stay Policies",
-      location: "Location",
-    },
-    directRateLabel: "Direct Rate / Night",
-    bestRateBadge: "Best Direct Rate",
-    bookViaWa: "Book via WhatsApp",
-    stayRulesHighlight:
-      "Standard check-in is at 1:00 PM and check-out is at 11:00 AM, with transparent reception verification.",
-  },
-  it: {
-    eyebrow: "Chi Siamo · Keylany Hotel Aswan",
-    title: "Ospitalità Autentica su Al-Share' Al-Jadeed ad Assuan",
-    body: "Situato in posizione centrale su Al-Share' Al-Jadeed davanti alla Farmacia Al-Manahry nel cuore di Assuan, il Keylany Hotel Aswan offre 25 camere e suite familiari climatizzate con bagno privato, reception 24 ore su 24 e facile accesso al Nilo e alla stazione ferroviaria.",
-    locationLabel: "Indirizzo Centrale",
-    locationValue: "Al-Share' Al-Jadeed, davanti alla Farmacia Al-Manahry, Assuan",
-    unitsLabel: "Camere e Suite",
-    unitsValue: "25 Camere e Suite (fino a 69 ospiti)",
-    checkTimesLabel: "Orari Check-in e Check-out",
-    anchors: {
-      about: "Chi Siamo",
-      rooms: "Camere e Suite",
-      policies: "Regole Soggiorno",
-      location: "Posizione",
-    },
-    directRateLabel: "Tariffa Diretta / Notte",
-    bestRateBadge: "Migliore Tariffa",
-    bookViaWa: "Prenota su WhatsApp",
-    stayRulesHighlight:
-      "Check-in alle 1:00 PM e Check-out alle 11:00 AM, con conferma diretta da parte della reception.",
-  },
-  es: {
-    eyebrow: "Sobre Keylany Hotel Aswan",
-    title: "Hospitalidad Auténtica en Al-Share' Al-Jadeed, Asuán",
-    body: "Ubicado estratégicamente en Al-Share' Al-Jadeed frente a la Farmacia Al-Manahry en el centro de Asuán, Keylany Hotel Aswan ofrece 25 habitaciones y suites familiares climatizadas con baño privado, recepción 24 horas y acceso cercano al Nilo y a la estación de trenes.",
-    locationLabel: "Dirección Central",
-    locationValue: "Al-Share' Al-Jadeed, frente a la Farmacia Al-Manahry, Asuán",
-    unitsLabel: "Unidades",
-    unitsValue: "25 Habitaciones y Suites (hasta 69 huéspedes)",
-    checkTimesLabel: "Horarios de Estancia",
-    anchors: {
-      about: "Sobre el Hotel",
-      rooms: "Habitaciones y Suites",
-      policies: "Normas de Estancia",
-      location: "Ubicación",
-    },
-    directRateLabel: "Tarifa Directa / Noche",
-    bestRateBadge: "Mejor Tarifa",
-    bookViaWa: "Reservar por WhatsApp",
-    stayRulesHighlight:
-      "Check-in a la 1:00 PM y Check-out a las 11:00 AM, con confirmación directa de recepción.",
-  },
-};
 
 export default async function HomePage({
   searchParams,
@@ -203,8 +93,10 @@ export default async function HomePage({
   }
 
   const t = getTranslations(locale);
-  const about = ABOUT_COPY[locale] ?? ABOUT_COPY.en;
+  const about = getHomeCopy(locale);
+  const roomCta = getUiCopy(locale).roomCta;
   const address = locale === "ar" ? profile.addressAr : profile.addressEn;
+  const landline = profile.landline || OFFICIAL_LANDLINE;
 
   return (
     <div>
@@ -214,15 +106,15 @@ export default async function HomePage({
         </div>
       )}
 
-      {/* 1. Full-Bleed Animated Video Hero + Oversized CTA + Glassmorphic Booking Bar */}
+      {/* 1. Compact Full-Bleed Animated Video Hero + Dual-Channel CTA + Quick Booking Bar */}
       <VideoHeroSection
         locale={locale}
         t={t}
         profile={profile}
         rooms={rooms}
-        eyebrow={cms.heroEyebrow?.[locale] || t.hero.eyebrow}
-        title={cms.heroTitle?.[locale] || t.hero.title}
-        subtitle={cms.heroSubtitle?.[locale] || t.hero.subtitle}
+        eyebrow={isPreview ? (cms.heroEyebrow?.[locale] || t.hero.eyebrow) : t.hero.eyebrow}
+        title={isPreview ? (cms.heroTitle?.[locale] || t.hero.title) : t.hero.title}
+        subtitle={isPreview ? (cms.heroSubtitle?.[locale] || t.hero.subtitle) : t.hero.subtitle}
       />
 
       {/* Unified Journey Anchor Navigation Strip */}
@@ -245,6 +137,12 @@ export default async function HomePage({
             className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition hover:border-gold-400 hover:bg-gold-50"
           >
             {about.anchors.policies}
+          </a>
+          <a
+            href="#social"
+            className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition hover:border-gold-400 hover:bg-gold-50"
+          >
+            {about.anchors.social}
           </a>
           <a
             href="#location"
@@ -334,7 +232,7 @@ export default async function HomePage({
                       />
                       <span className="absolute top-2.5 start-2.5 z-[2] inline-flex items-center gap-1 rounded-full bg-navy-900/90 px-2.5 py-1 text-[10px] font-bold text-gold-300 shadow-sm backdrop-blur-sm">
                         <ShieldCheck className="h-3 w-3" />
-                        {about.bestRateBadge}
+                        {roomCta.bestDirectRate}
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-6">
@@ -355,7 +253,7 @@ export default async function HomePage({
 
                       <div className="mt-4 flex items-center justify-between rounded-xl border border-gold-200 bg-gold-50/70 px-3.5 py-2 text-xs">
                         <span className="font-semibold text-navy-900">
-                          {about.directRateLabel}
+                          {roomCta.directRatePerNight}
                         </span>
                         <div className="flex items-center gap-1.5 font-bold text-navy-900" dir="ltr">
                           <span>{formatMoney(room.defaultPriceEgp, "EGP", locale)}</span>
@@ -383,10 +281,19 @@ export default async function HomePage({
                           href={waRoomHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500"
                         >
-                          <MessageCircle className="h-3.5 w-3.5" />
-                          {about.bookViaWa}
+                          <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                          <span className="truncate">{roomCta.bookViaWhatsApp}</span>
+                        </a>
+                        <a
+                          href={OFFICIAL_BOOKING_COM_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#003580] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#00265e]"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                          <span className="truncate">{roomCta.bookOnBookingCom}</span>
                         </a>
                       </div>
                     </div>
@@ -462,19 +369,40 @@ export default async function HomePage({
             </div>
           </div>
 
-          <div className="text-center">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/booking"
               className="btn-gold !px-8 !py-3.5 !text-base font-extrabold shadow-lg hover:scale-105"
             >
               {t.hero.ctaPrimary}
             </Link>
+            <a
+              href={OFFICIAL_BOOKING_COM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#003580] px-6 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-[#00265e]"
+            >
+              <ExternalLink className="h-4 w-4" />
+              {roomCta.bookOnBookingCom}
+            </a>
+            <a
+              href={profile.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-emerald-500"
+            >
+              <MessageCircle className="h-4 w-4" />
+              {roomCta.bookViaWhatsApp}
+            </a>
           </div>
         </div>
       </section>
 
       {/* Authentic Guest Reviews */}
       {reviews.length > 0 && <GuestReviewsSection reviews={reviews} locale={locale} />}
+
+      {/* Official Social Media Hub & Direct Booking Showcase (#social) */}
+      <SocialHubSection locale={locale} />
 
       {/* 5. Location Showcase (#location) */}
       <section id="location" className="section-padding bg-white border-t border-sand-200">
@@ -506,15 +434,29 @@ export default async function HomePage({
             </h3>
             <p className="text-sm text-charcoal-700">{about.locationValue}</p>
             <div className="border-t border-sand-200 pt-3 text-sm space-y-1.5">
-              <div>
-                <span className="text-slate-500">{t.common.phone}: </span>
-                <a
-                  href={`tel:${profile.phone.replace(/\s+/g, "")}`}
-                  dir="ltr"
-                  className="font-semibold text-navy-900"
-                >
-                  {profile.phone}
-                </a>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span className="inline-flex items-center gap-1.5">
+                  <Phone className="h-3.5 w-3.5 text-gold-600" />
+                  <span className="text-slate-500">{about.mobileLabel}: </span>
+                  <a
+                    href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+                    dir="ltr"
+                    className="font-semibold text-navy-900"
+                  >
+                    {profile.phone}
+                  </a>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Phone className="h-3.5 w-3.5 text-gold-600" />
+                  <span className="text-slate-500">{about.landlineLabel}: </span>
+                  <a
+                    href={`tel:${landline}`}
+                    dir="ltr"
+                    className="font-semibold text-navy-900"
+                  >
+                    {landline}
+                  </a>
+                </span>
               </div>
               <div className="text-xs text-charcoal-700" dir="ltr">
                 {t.common.checkIn}: <strong>{profile.checkIn}</strong> · {t.common.checkOut}:{" "}

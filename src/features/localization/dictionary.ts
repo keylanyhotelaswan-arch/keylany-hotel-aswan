@@ -1,4 +1,11 @@
 import { ES_TRANSLATIONS, IT_TRANSLATIONS } from "./european-locales";
+import {
+  DE_TRANSLATIONS,
+  FR_TRANSLATIONS,
+  JA_TRANSLATIONS,
+  RU_TRANSLATIONS,
+  ZH_TRANSLATIONS,
+} from "./global-locales";
 import type { BookingStatus, Locale, LocalizedText } from "@/types/hotel";
 
 export function pickLocalized(
@@ -186,13 +193,13 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     hero: {
       eyebrow: "وسط البلد • أسوان، مصر",
-      title: "إقامة هادئة وأصيلة في قلب مدينة أسوان",
+      title: "ملاذك الهادئ في قلب أسوان.. حيث تلتقي أصالة الضيافة براحة الإقامة",
       subtitle:
-        "غرف مكيفة بحمامات خاصة وخدمة استقبال على مدار 24 ساعة على بُعد خطوات من معالم وسط البلد ومحطة قطار أسوان.",
-      ctaPrimary: "اطلب حجز غرفتك",
+        "استمتع بإقامة استثنائية في غرف مكيفة وعصرية بحمامات خاصة، مع خدمة استقبال تعمل على مدار 24 ساعة لراحتك، وعلى بُعد خطوات معدودة من كورنيش النيل، معالم وسط البلد، ومحطة قطار أسوان.",
+      ctaPrimary: "احجز الآن",
       ctaSecondary: "استكشف الغرف والأسعار",
       placeholderNotice:
-        "صور مؤقتة قابلة للاستبدال — يمكن لإدارة الفندق رفع الصور الرسمية من لوحة التحكم.",
+        "صور حقيقية 100% لغرف ومرافق فندق الكيلاني بأسوان.",
     },
     nationality: {
       label: "العملة / فئة الضيف",
@@ -368,13 +375,13 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     hero: {
       eyebrow: "Downtown • Aswan, Egypt",
-      title: "Boutique Comfort & Genuine Warmth in Downtown Aswan",
+      title: "Your Serene Sanctuary in the Heart of Aswan.. Where Authentic Hospitality Meets Modern Comfort",
       subtitle:
-        "Air-conditioned rooms with private bathrooms, 24-hour reception, and effortless access to Aswan's Nile Corniche, railway station, and Nubian heritage.",
-      ctaPrimary: "Request a Booking",
+        "Enjoy an exceptional stay in modern air-conditioned rooms with private bathrooms and 24-hour reception at your service, just steps from the Nile Corniche, downtown landmarks, and Aswan Railway Station.",
+      ctaPrimary: "Book Now",
       ctaSecondary: "Explore Rooms & Rates",
       placeholderNotice:
-        "Replaceable architectural placeholders shown until official hotel photos are uploaded in Admin.",
+        "100% authentic unedited photographs of Keylany Hotel Aswan.",
     },
     nationality: {
       label: "Currency / Guest Category",
@@ -534,4 +541,9 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
   },
   it: IT_TRANSLATIONS,
   es: ES_TRANSLATIONS,
+  fr: FR_TRANSLATIONS,
+  de: DE_TRANSLATIONS,
+  ru: RU_TRANSLATIONS,
+  zh: ZH_TRANSLATIONS,
+  ja: JA_TRANSLATIONS,
 };

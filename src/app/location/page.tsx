@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { MapPin, Navigation, Phone, Train } from "lucide-react";
 import { SectionHeading } from "@/components/ui/primitives";
 import { getHotelProfile } from "@/features/admin/content-service";
+import { OFFICIAL_LANDLINE } from "@/config/hotel";
+import { getHomeCopy } from "@/features/localization/home-copy";
 import { getServerLocale, getTranslations } from "@/features/localization/server";
 
 export const metadata: Metadata = {
@@ -16,6 +18,8 @@ export default async function LocationPage() {
     getHotelProfile(),
   ]);
   const t = getTranslations(locale);
+  const homeCopy = getHomeCopy(locale);
+  const landline = profile.landline || OFFICIAL_LANDLINE;
 
   return (
     <div className="section-padding">
@@ -47,25 +51,27 @@ export default async function LocationPage() {
             <div className="space-y-3 border-t border-sand-200 pt-5 text-sm text-slate-700">
               <div className="flex items-start gap-3">
                 <Train className="h-5 w-5 text-gold-600 shrink-0 mt-0.5" />
-                <span>
-                  {locale === "ar"
-                    ? "موقع مركزي في الشارع الجديد أمام صيدلية المناهري بوسط البلد، على بُعد خطوات من محطة قطار أسوان وكورنيش النيل."
-                    : locale === "it"
-                      ? "Posizione centrale su Al-Share' Al-Jadeed, davanti alla Farmacia Al-Manahry, a due passi dalla stazione di Assuan e dal Nilo."
-                      : locale === "es"
-                        ? "Ubicación céntrica en Al-Share' Al-Jadeed, frente a la Farmacia Al-Manahry, a pasos de la estación de trenes y el Nilo."
-                        : "Central location on Al-Share' Al-Jadeed, opposite Al-Manahry Pharmacy in Downtown Aswan, steps from Aswan Train Station and the Nile Corniche."}
-                </span>
+                <span>{homeCopy.locationPageLead}</span>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-gold-600 shrink-0" />
-                <a
-                  href={`tel:${profile.phone.replace(/\s+/g, "")}`}
-                  dir="ltr"
-                  className="font-semibold text-navy-900"
-                >
-                  {profile.phone}
-                </a>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+                    dir="ltr"
+                    className="font-semibold text-navy-900"
+                  >
+                    {profile.phone}
+                  </a>
+                  <span className="text-slate-300">|</span>
+                  <a
+                    href={`tel:${landline}`}
+                    dir="ltr"
+                    className="font-semibold text-navy-900"
+                  >
+                    {landline}
+                  </a>
+                </div>
               </div>
             </div>
 

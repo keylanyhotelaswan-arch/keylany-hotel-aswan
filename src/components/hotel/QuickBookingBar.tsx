@@ -3,8 +3,10 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { CalendarDays, MessageCircle, Search, ShieldCheck, Users } from "lucide-react";
+import { OFFICIAL_BOOKING_COM_URL } from "@/config/hotel";
 import { buildWhatsAppUrl } from "@/features/booking/whatsapp";
 import { formatMoney, pickLocalized } from "@/features/localization/dictionary";
+import { getUiCopy } from "@/features/localization/ui-copy";
 import type { Locale, RoomType } from "@/types/hotel";
 
 function defaultDates() {
@@ -13,66 +15,6 @@ function defaultDates() {
   const dep = new Date(now.getTime() + 3 * 86_400_000).toISOString().slice(0, 10);
   return { arr, dep };
 }
-
-const BAR_TEXT: Record<
-  Locale,
-  {
-    header: string;
-    checkIn: string;
-    checkOut: string;
-    roomType: string;
-    guests: string;
-    max: string;
-    cta: string;
-    mobileCta: string;
-    waLabel: string;
-  }
-> = {
-  ar: {
-    header: "تحقق من التوافر والسعر المباشر فوراً",
-    checkIn: "تاريخ الوصول",
-    checkOut: "تاريخ المغادرة",
-    roomType: "نوع الغرفة",
-    guests: "الأفراد",
-    max: "حتى",
-    cta: "احجز الآن",
-    mobileCta: "احجز الآن",
-    waLabel: "واتساب",
-  },
-  en: {
-    header: "Instant Direct Rate & Availability Check",
-    checkIn: "Check-in",
-    checkOut: "Check-out",
-    roomType: "Room Type",
-    guests: "Guests",
-    max: "Max",
-    cta: "Check Availability",
-    mobileCta: "Book Now",
-    waLabel: "WhatsApp",
-  },
-  it: {
-    header: "Verifica Disponibilità e Tariffa Diretta",
-    checkIn: "Check-in",
-    checkOut: "Check-out",
-    roomType: "Tipologia Camera",
-    guests: "Ospiti",
-    max: "Max",
-    cta: "Verifica Ora",
-    mobileCta: "Prenota Ora",
-    waLabel: "WhatsApp",
-  },
-  es: {
-    header: "Consulta Disponibilidad y Tarifa Directa",
-    checkIn: "Llegada",
-    checkOut: "Salida",
-    roomType: "Habitación",
-    guests: "Huéspedes",
-    max: "Máx",
-    cta: "Consultar",
-    mobileCta: "Reservar Ahora",
-    waLabel: "WhatsApp",
-  },
-};
 
 export function QuickBookingBar({
   rooms,
@@ -90,7 +32,7 @@ export function QuickBookingBar({
   const selectedRoom = rooms.find((r) => r.id === roomId) ?? rooms[0];
   const maxGuests = selectedRoom?.maxOccupancy ?? 7;
   const clampedGuests = Math.min(Math.max(1, guests), maxGuests);
-  const l = BAR_TEXT[locale] ?? BAR_TEXT.en;
+  const l = getUiCopy(locale).quickBar;
 
   const bookingHref = `/booking?room=${encodeURIComponent(
     selectedRoom?.id || ""
@@ -99,14 +41,7 @@ export function QuickBookingBar({
   )}&adults=${clampedGuests}`;
 
   const roomName = selectedRoom ? pickLocalized(selectedRoom.names, locale) : "Keylany Hotel Aswan";
-  const waMsg =
-    locale === "ar"
-      ? `مرحباً فندق الكيلاني أسوان، أرغب في الاستفسار عن التوافر والحجز المباشر:\n- الغرفة: ${roomName}\n- الوصول: ${arrival}\n- المغادرة: ${departure}\n- عدد الضيوف: ${clampedGuests}`
-      : locale === "it"
-        ? `Salve Keylany Hotel Aswan, vorrei verificare la disponibilità:\n- Camera: ${roomName}\n- Check-in: ${arrival}\n- Check-out: ${departure}\n- Ospiti: ${clampedGuests}`
-        : locale === "es"
-          ? `Hola Keylany Hotel Aswan, quiero consultar disponibilidad:\n- Habitación: ${roomName}\n- Llegada: ${arrival}\n- Salida: ${departure}\n- Huéspedes: ${clampedGuests}`
-          : `Hello Keylany Hotel Aswan, I would like to check direct availability:\n- Room: ${roomName}\n- Check-in: ${arrival}\n- Check-out: ${departure}\n- Guests: ${clampedGuests}`;
+  const waMsg = `${l.waInquiryPrefix}:\n- ${l.roomType}: ${roomName}\n- ${l.checkIn}: ${arrival}\n- ${l.checkOut}: ${departure}\n- ${l.guests}: ${clampedGuests}`;
 
   const waHref = buildWhatsAppUrl(waMsg);
 
@@ -118,20 +53,30 @@ export function QuickBookingBar({
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-sand-200 pb-2.5 text-xs">
           <div className="flex items-center gap-1.5 font-bold text-navy-900">
-            <ShieldCheck className="h-4 w-4 text-gold-600" />
+            <ShieldCheck className="h-4 w-4 text-gold-600 shrink-0" />
             <span>{l.header}</span>
           </div>
-          {selectedRoom && (
-            <div className="flex items-center gap-2 font-bold text-navy-900" dir="ltr">
-              <span className="rounded-md bg-gold-50 px-2.5 py-0.5 text-[11px] text-gold-700 border border-gold-200">
-                {formatMoney(selectedRoom.defaultPriceEgp, "EGP", locale)}
-              </span>
-              <span className="text-slate-400">/</span>
-              <span className="rounded-md bg-navy-900/5 px-2.5 py-0.5 text-[11px] text-navy-900 border border-navy-900/15">
-                {formatMoney(selectedRoom.defaultPriceUsd, "USD", locale)}
-              </span>
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {selectedRoom && (
+              <div className="flex items-center gap-1.5 font-bold text-navy-900" dir="ltr">
+                <span className="rounded-md bg-gold-50 px-2.5 py-0.5 text-[11px] text-gold-700 border border-gold-200">
+                  {formatMoney(selectedRoom.defaultPriceEgp, "EGP", locale)}
+                </span>
+                <span className="text-slate-400">/</span>
+                <span className="rounded-md bg-navy-900/5 px-2.5 py-0.5 text-[11px] text-navy-900 border border-navy-900/15">
+                  {formatMoney(selectedRoom.defaultPriceUsd, "USD", locale)}
+                </span>
+              </div>
+            )}
+            <a
+              href={OFFICIAL_BOOKING_COM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1 rounded-md bg-[#003580] px-2.5 py-0.5 text-[11px] font-bold text-white transition hover:bg-[#00265e]"
+            >
+              {l.bookingComShort}
+            </a>
+          </div>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">

@@ -1,15 +1,36 @@
-export type Locale = "ar" | "en" | "it" | "es";
+export type Locale =
+  | "ar"
+  | "en"
+  | "it"
+  | "es"
+  | "fr"
+  | "de"
+  | "ru"
+  | "zh"
+  | "ja";
 
-export const SUPPORTED_LOCALES: Locale[] = ["ar", "en", "it", "es"];
+export const SUPPORTED_LOCALES: Locale[] = [
+  "ar",
+  "en",
+  "it",
+  "es",
+  "fr",
+  "de",
+  "ru",
+  "zh",
+  "ja",
+];
 
 export type LocalizedText = {
   ar: string;
   en: string;
   it?: string;
   es?: string;
-  de?: string;
   fr?: string;
+  de?: string;
+  ru?: string;
   zh?: string;
+  ja?: string;
 };
 
 export type NationalityCategory = "egyptian" | "international";
@@ -322,6 +343,9 @@ export interface HotelProfileSettings {
   promotionActive?: boolean;
   facebookUrl?: string;
   instagramUrl?: string;
+  tiktokUrl?: string;
+  bookingComUrl?: string;
+  landline?: string;
 }
 
 export interface AuditLogEntry {

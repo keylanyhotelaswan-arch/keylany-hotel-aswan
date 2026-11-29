@@ -19,9 +19,9 @@ export const IT_TRANSLATIONS: TranslationBundle = {
   },
   hero: {
     eyebrow: "Centro • Assuan, Egitto",
-    title: "Comfort Boutique e Calda Ospitalità nel Cuore di Assuan",
+    title: "Il Tuo Rifugio Sereno nel Cuore di Assuan.. Dove l'Autentica Ospitalità Incontra il Comfort",
     subtitle:
-      "Camere climatizzate con bagno privato, reception 24 ore su 24 e posizione centrale su Al-Share' Al-Jadeed davanti alla Farmacia Al-Manahry.",
+      "Vivi un soggiorno eccezionale in camere moderne e climatizzate con bagno privato e reception aperta 24 ore su 24, a pochi passi dalla Corniche del Nilo, dal centro città e dalla stazione ferroviaria di Assuan.",
     ctaPrimary: "Prenota Ora",
     ctaSecondary: "Scopri Camere e Tariffe",
     placeholderNotice:
@@ -202,9 +202,9 @@ export const ES_TRANSLATIONS: TranslationBundle = {
   },
   hero: {
     eyebrow: "Centro • Asuán, Egipto",
-    title: "Confort Boutique y Calidez Auténtica en el Centro de Asuán",
+    title: "Tu Refugio Sereno en el Corazón de Asuán.. Donde la Hospitalidad Auténtica Se Une al Confort",
     subtitle:
-      "Habitaciones con aire acondicionado y baño privado, recepción 24 horas y ubicación privilegiada en Al-Share' Al-Jadeed, frente a la Farmacia Al-Manahry.",
+      "Disfruta de una estancia excepcional en habitaciones modernas con aire acondicionado y baño privado, recepción 24 horas a tu servicio y a pocos pasos de la Corniche del Nilo, el centro y la estación de tren de Asuán.",
     ctaPrimary: "Reservar Ahora",
     ctaSecondary: "Ver Habitaciones y Tarifas",
     placeholderNotice:

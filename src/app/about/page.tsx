@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Building2, Clock, MapPin, ShieldCheck } from "lucide-react";
 import { SectionHeading } from "@/components/ui/primitives";
 import { getHotelProfile } from "@/features/admin/content-service";
+import { getHomeCopy } from "@/features/localization/home-copy";
 import { getServerLocale, getTranslations } from "@/features/localization/server";
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ export default async function AboutPage() {
     getHotelProfile(),
   ]);
   const t = getTranslations(locale);
+  const homeCopy = getHomeCopy(locale);
 
   return (
     <div className="section-padding">
@@ -30,13 +32,7 @@ export default async function AboutPage() {
               subtitle={t.brandSubtitle}
             />
             <p className="text-base leading-relaxed text-slate-600">
-              {locale === "ar"
-                ? "يقع فندق الكيلاني في قلب وسط مدينة أسوان بالشارع الجديد أمام صيدلية المناهري، ويقدم للزوار من مصر ومختلف دول العالم إقامة هادئة ومكيفة مع حمامات خاصة، واستقبال يعمل على مدار 24 ساعة، وتنظيف يومي، وسهولة الوصول إلى محطة القطار والأسواق وكورنيش النيل."
-                : locale === "it"
-                  ? "Situato su Al-Share' Al-Jadeed davanti alla Farmacia Al-Manahry nel centro di Assuan, il Keylany Hotel Aswan offre 25 camere climatizzate con bagno privato, reception 24 ore su 24 e pulizia giornaliera."
-                  : locale === "es"
-                    ? "Ubicado en Al-Share' Al-Jadeed frente a la Farmacia Al-Manahry en el centro de Asuán, Keylany Hotel Aswan ofrece 25 habitaciones con aire acondicionado, baño privado y recepción las 24 horas."
-                    : "Located on Al-Share' Al-Jadeed opposite Al-Manahry Pharmacy in Downtown Aswan, Keylany Hotel Aswan welcomes Egyptian families and international travelers with 25 air-conditioned private rooms, 24-hour reception care, daily housekeeping, and effortless proximity to Aswan's railway station and Nile Corniche."}
+              {homeCopy.body}
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/rooms" className="btn-primary">

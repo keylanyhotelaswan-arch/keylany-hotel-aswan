@@ -57,6 +57,75 @@ export function buildWhatsAppUrl(message: string, phoneNumber?: string): string 
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
+const ROOM_WA_TEMPLATES: Record<
+  string,
+  { intro: string; room: string; dates: string; to: string; rate: string }
+> = {
+  ar: {
+    intro: "مرحباً فندق الكيلاني أسوان، أرغب في حجز:",
+    room: "الغرفة",
+    dates: "التواريخ",
+    to: "إلى",
+    rate: "السعر المرجعي",
+  },
+  it: {
+    intro: "Salve Keylany Hotel Aswan, vorrei prenotare:",
+    room: "Camera",
+    dates: "Date",
+    to: "al",
+    rate: "Tariffa diretta",
+  },
+  es: {
+    intro: "Hola Keylany Hotel Aswan, me gustaría reservar:",
+    room: "Habitación",
+    dates: "Fechas",
+    to: "al",
+    rate: "Tarifa directa",
+  },
+  fr: {
+    intro: "Bonjour Keylany Hotel Aswan, je souhaite réserver :",
+    room: "Chambre",
+    dates: "Dates",
+    to: "au",
+    rate: "Tarif direct",
+  },
+  de: {
+    intro: "Hallo Keylany Hotel Aswan, ich möchte buchen:",
+    room: "Zimmer",
+    dates: "Daten",
+    to: "bis",
+    rate: "Direktpreis",
+  },
+  ru: {
+    intro: "Здравствуйте, Keylany Hotel Aswan! Хочу забронировать:",
+    room: "Номер",
+    dates: "Даты",
+    to: "по",
+    rate: "Прямая цена",
+  },
+  zh: {
+    intro: "您好 Keylany Hotel Aswan，我想预订以下房型：",
+    room: "房型",
+    dates: "日期",
+    to: "至",
+    rate: "直订参考价",
+  },
+  ja: {
+    intro: "こんにちは Keylany Hotel Aswan 様。以下の客室を予約希望です：",
+    room: "客室",
+    dates: "日程",
+    to: "〜",
+    rate: "直接予約料金",
+  },
+  en: {
+    intro: "Hello Keylany Hotel Aswan, I would like to book:",
+    room: "Room",
+    dates: "Dates",
+    to: "to",
+    rate: "Direct Rate",
+  },
+};
+
 export function buildRoomInquiryWhatsAppUrl(params: {
   roomName: string;
   locale: string;
@@ -66,20 +135,11 @@ export function buildRoomInquiryWhatsAppUrl(params: {
   departureDate?: string;
   phoneNumber?: string;
 }): string {
-  const hasDates = Boolean(params.arrivalDate && params.departureDate);
-  let msg = "";
-  if (params.locale === "ar") {
-    const dates = hasDates ? `\n- التواريخ: ${params.arrivalDate} إلى ${params.departureDate}` : "";
-    msg = `مرحباً فندق الكيلاني أسوان، أرغب في حجز:\n- الغرفة: ${params.roomName}${dates}\n- السعر المرجعي: ${params.priceEgp} EGP / $${params.priceUsd} USD`;
-  } else if (params.locale === "it") {
-    const dates = hasDates ? `\n- Date: ${params.arrivalDate} al ${params.departureDate}` : "";
-    msg = `Salve Keylany Hotel Aswan, vorrei prenotare:\n- Camera: ${params.roomName}${dates}\n- Tariffa diretta: ${params.priceEgp} EGP / $${params.priceUsd} USD`;
-  } else if (params.locale === "es") {
-    const dates = hasDates ? `\n- Fechas: ${params.arrivalDate} al ${params.departureDate}` : "";
-    msg = `Hola Keylany Hotel Aswan, me gustaría reservar:\n- Habitación: ${params.roomName}${dates}\n- Tarifa directa: ${params.priceEgp} EGP / $${params.priceUsd} USD`;
-  } else {
-    const dates = hasDates ? `\n- Dates: ${params.arrivalDate} to ${params.departureDate}` : "";
-    msg = `Hello Keylany Hotel Aswan, I would like to book:\n- Room: ${params.roomName}${dates}\n- Direct Rate: ${params.priceEgp} EGP / $${params.priceUsd} USD`;
-  }
+  const tpl = ROOM_WA_TEMPLATES[params.locale] ?? ROOM_WA_TEMPLATES.en;
+  const datesLine =
+    params.arrivalDate && params.departureDate
+      ? `\n- ${tpl.dates}: ${params.arrivalDate} ${tpl.to} ${params.departureDate}`
+      : "";
+  const msg = `${tpl.intro}\n- ${tpl.room}: ${params.roomName}${datesLine}\n- ${tpl.rate}: ${params.priceEgp} EGP / $${params.priceUsd} USD`;
   return buildWhatsAppUrl(msg, params.phoneNumber);
 }

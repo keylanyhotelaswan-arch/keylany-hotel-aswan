@@ -9,6 +9,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   Maximize2,
   MessageCircle,
   Share2,
@@ -18,12 +19,14 @@ import {
 import { NationalitySelector } from "@/components/hotel/NationalitySelector";
 import { useNationality } from "@/components/layout/NationalityContext";
 import { AuthenticHotelImage } from "@/components/ui/MotionPrimitives";
+import { OFFICIAL_BOOKING_COM_URL } from "@/config/hotel";
 import { buildRoomInquiryWhatsAppUrl } from "@/features/booking/whatsapp";
 import {
   formatMoney,
   pickLocalized,
   type TranslationBundle,
 } from "@/features/localization/dictionary";
+import { getUiCopy } from "@/features/localization/ui-copy";
 import { BOOKING_RULES_I18N } from "@/features/booking/rules-i18n";
 import { formatRoomCapacityLabel } from "@/features/rooms/capacity-display";
 import type { Locale, PricingSeason, RoomType } from "@/types/hotel";
@@ -250,49 +253,56 @@ export function RoomDetailClient({
               </div>
             )}
 
-            <div className="flex flex-col sm:flex-row gap-2.5">
-              <Link
-                href={`/booking?room=${room.id}`}
-                className="btn-gold flex-1 !py-3 text-center"
-              >
-                {t.rooms.requestBooking}
-              </Link>
-              <a
-                href={buildRoomInquiryWhatsAppUrl({
-                  roomName: name,
-                  locale,
-                  priceEgp: room.defaultPriceEgp,
-                  priceUsd: room.defaultPriceUsd,
-                })}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500"
-              >
-                <MessageCircle className="h-4 w-4" />
-                {locale === "ar"
-                  ? "احجز عبر واتساب"
-                  : locale === "it"
-                    ? "Prenota su WhatsApp"
-                    : locale === "es"
-                      ? "Reservar por WhatsApp"
-                      : "Book via WhatsApp"}
-              </a>
-              <button
-                type="button"
-                onClick={() => {
-                  const url = typeof window !== "undefined" ? window.location.href : "";
-                  if (navigator.share) {
-                    void navigator.share({ title: name, url });
-                  } else if (url && navigator.clipboard) {
-                    void navigator.clipboard.writeText(url);
-                  }
-                }}
-                aria-label={locale === "ar" ? "مشاركة الغرفة" : "Share room"}
-                className="btn-outline !py-3 !px-4"
-              >
-                <Share2 className="h-4 w-4" />
-                {locale === "ar" ? "مشاركة" : "Share"}
-              </button>
+            <div className="flex flex-col gap-2.5">
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                <Link
+                  href={`/booking?room=${room.id}`}
+                  className="btn-gold flex-1 !py-3 text-center"
+                >
+                  {t.rooms.requestBooking}
+                </Link>
+                <a
+                  href={buildRoomInquiryWhatsAppUrl({
+                    roomName: name,
+                    locale,
+                    priceEgp: room.defaultPriceEgp,
+                    priceUsd: room.defaultPriceUsd,
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0" />
+                  {getUiCopy(locale).roomCta.bookViaWhatsApp}
+                </a>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                <a
+                  href={OFFICIAL_BOOKING_COM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#003580] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#00265e]"
+                >
+                  <ExternalLink className="h-4 w-4 shrink-0" />
+                  {getUiCopy(locale).roomCta.bookOnBookingCom}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const url = typeof window !== "undefined" ? window.location.href : "";
+                    if (navigator.share) {
+                      void navigator.share({ title: name, url });
+                    } else if (url && navigator.clipboard) {
+                      void navigator.clipboard.writeText(url);
+                    }
+                  }}
+                  aria-label={getUiCopy(locale).roomCta.shareRoom}
+                  className="btn-outline !py-3 !px-4"
+                >
+                  <Share2 className="h-4 w-4" />
+                  {getUiCopy(locale).roomCta.shareShort}
+                </button>
+              </div>
             </div>
           </div>
 

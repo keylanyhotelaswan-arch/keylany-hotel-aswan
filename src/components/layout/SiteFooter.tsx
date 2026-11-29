@@ -1,7 +1,9 @@
 import React from "react";
 import Link from "next/link";
-import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from "lucide-react";
+import { OFFICIAL_LANDLINE, OFFICIAL_SOCIAL_LINKS } from "@/config/hotel";
 import type { TranslationBundle } from "@/features/localization/dictionary";
+import { getHomeCopy } from "@/features/localization/home-copy";
 import type { HotelProfileSettings, Locale } from "@/types/hotel";
 
 export function SiteFooter({
@@ -14,6 +16,8 @@ export function SiteFooter({
   profile: HotelProfileSettings;
 }) {
   const address = locale === "ar" ? profile.addressAr : profile.addressEn;
+  const homeCopy = getHomeCopy(locale);
+  const landline = profile.landline || OFFICIAL_LANDLINE;
 
   return (
     <footer className="border-t border-gold-500/40 bg-navy-900 text-sand-100">
@@ -73,13 +77,12 @@ export function SiteFooter({
             </li>
             <li>
               <Link href="/#stay-policies" className="hover:text-gold-300 transition">
-                {locale === "ar"
-                  ? "نظام التسكين"
-                  : locale === "it"
-                    ? "Regole Soggiorno"
-                    : locale === "es"
-                      ? "Normas de Estancia"
-                      : "Stay Policies"}
+                {homeCopy.stayPolicyLabel}
+              </Link>
+            </li>
+            <li>
+              <Link href="/#social" className="hover:text-gold-300 transition">
+                {homeCopy.anchors.social}
               </Link>
             </li>
             <li>
@@ -90,11 +93,6 @@ export function SiteFooter({
             <li>
               <Link href="/faq" className="hover:text-gold-300 transition">
                 {t.nav.faq}
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" className="hover:text-gold-300 transition">
-                {t.nav.contact}
               </Link>
             </li>
             <li>
@@ -109,23 +107,44 @@ export function SiteFooter({
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-gold-300">
             {t.footer.contactTitle}
           </h3>
-          <ul className="space-y-3 text-sm text-sand-200/90">
+          <ul className="space-y-2.5 text-sm text-sand-200/90">
             <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
               <span>{address}</span>
             </li>
             <li className="flex items-center gap-2.5">
               <Phone className="h-4 w-4 shrink-0 text-gold-400" />
-              <a
-                href={`tel:${profile.phone.replace(/\s+/g, "")}`}
-                dir="ltr"
-                className="hover:text-gold-300"
-              >
-                {profile.phone}
-              </a>
+              <div>
+                <span className="text-xs text-sand-300/80 me-1.5">
+                  {homeCopy.mobileLabel}:
+                </span>
+                <a
+                  href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+                  dir="ltr"
+                  className="hover:text-gold-300 font-semibold"
+                >
+                  {profile.phone}
+                </a>
+              </div>
             </li>
             <li className="flex items-center gap-2.5">
-              <MessageCircle className="h-4 w-4 shrink-0 text-gold-400" />
+              <Phone className="h-4 w-4 shrink-0 text-gold-400" />
+              <div>
+                <span className="text-xs text-sand-300/80 me-1.5">
+                  {homeCopy.landlineLabel}:
+                </span>
+                <a
+                  href={`tel:${landline}`}
+                  dir="ltr"
+                  data-testid="footer-landline"
+                  className="hover:text-gold-300 font-semibold"
+                >
+                  {landline}
+                </a>
+              </div>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <MessageCircle className="h-4 w-4 shrink-0 text-emerald-400" />
               <a
                 href={profile.whatsappUrl}
                 target="_blank"
@@ -166,31 +185,44 @@ export function SiteFooter({
               </span>
             </li>
           </ul>
-          {(profile.facebookUrl || profile.instagramUrl) && (
-            <div className="mt-4 flex gap-3 text-xs">
-              {profile.facebookUrl && (
-                <a
-                  href={profile.facebookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gold-300 hover:underline"
-                >
-                  Facebook
-                </a>
-              )}
-              {profile.instagramUrl && (
-                <a
-                  href={profile.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gold-300 hover:underline"
-                >
-                  Instagram
-                </a>
-              )}
-            </div>
-          )}
-          <div className="mt-6">
+
+          <div className="mt-4 flex flex-wrap gap-2 text-xs">
+            <a
+              href={profile.facebookUrl || OFFICIAL_SOCIAL_LINKS.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-gold-400/30 bg-navy-800 px-2.5 py-1 text-gold-300 hover:bg-navy-700"
+            >
+              Facebook
+            </a>
+            <a
+              href={profile.instagramUrl || OFFICIAL_SOCIAL_LINKS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-gold-400/30 bg-navy-800 px-2.5 py-1 text-gold-300 hover:bg-navy-700"
+            >
+              Instagram
+            </a>
+            <a
+              href={profile.tiktokUrl || OFFICIAL_SOCIAL_LINKS.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-gold-400/30 bg-navy-800 px-2.5 py-1 text-gold-300 hover:bg-navy-700"
+            >
+              TikTok
+            </a>
+            <a
+              href={profile.bookingComUrl || OFFICIAL_SOCIAL_LINKS.bookingCom}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-lg bg-[#003580] px-2.5 py-1 font-bold text-white hover:bg-[#00265e]"
+            >
+              <ExternalLink className="h-3 w-3" />
+              Booking.com
+            </a>
+          </div>
+
+          <div className="mt-5">
             <Link
               href="/admin"
               className="text-xs text-sand-300/70 hover:text-gold-300 transition"

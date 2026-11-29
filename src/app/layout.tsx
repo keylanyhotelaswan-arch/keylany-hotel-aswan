@@ -11,6 +11,7 @@ import {
   getServerLocale,
   getTranslations,
 } from "@/features/localization/server";
+import { getHomeCopy } from "@/features/localization/home-copy";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,18 +26,12 @@ export async function generateMetadata(): Promise<Metadata> {
     })),
   ]);
   const t = getTranslations(locale);
+  const homeCopy = getHomeCopy(locale);
 
   return {
     metadataBase: new URL(siteUrl),
     title: {
-      default:
-        locale === "ar"
-          ? "فندق الكيلاني أسوان | إقامة مريحة في قلب وسط البلد"
-          : locale === "it"
-            ? "Keylany Hotel Aswan | Hotel nel Centro di Assuan, Egitto"
-            : locale === "es"
-              ? "Keylany Hotel Aswan | Hotel en el Centro de Asuán, Egipto"
-              : "Keylany Hotel Aswan | Hotel in Aswan Downtown, Egypt",
+      default: homeCopy.seoTitle,
       template: `%s | ${t.brandName}`,
     },
     description: t.hero.subtitle,

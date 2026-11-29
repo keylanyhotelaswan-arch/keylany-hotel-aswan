@@ -318,7 +318,7 @@ describe("Hotel Unit Distribution (25 Units / 69 Guests) & Smart Room Allocator"
     expect(overMax.errorCode).toBe("EXCEEDS_HOTEL_MAX_CAPACITY");
 
     const customAvail = allocateRoomsForGuests(10, {
-      unit_large: 0,
+      unit_single: 0,
       unit_double: 1,
       unit_triple: 0,
       unit_quadruple_suite: 0,
@@ -622,7 +622,7 @@ describe("Website Health Center, Media Permissions & Visual CMS Versioning", () 
     const byId = Object.fromEntries(initialRooms.map((r) => [r.id, r]));
     expect(byId.room_single.physicalInventory).toBe(5);
     expect(byId.room_single.allowCoupleSharedBed).toBe(true);
-    expect(byId.room_single.names.ar).toContain("لارج بد");
+    expect(byId.room_single.names.ar).toContain("غرفة سنجل");
     expect(byId.room_double.physicalInventory).toBe(9);
     expect(byId.room_triple.physicalInventory).toBe(7);
     expect(byId.room_quadruple.physicalInventory).toBe(2);

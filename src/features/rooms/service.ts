@@ -45,9 +45,31 @@ interface RoomImageRow {
   is_placeholder: number | boolean;
 }
 
+function mergeRoomLocaleField(
+  raw: LocalizedText,
+  invValues: LocalizedText | undefined,
+  forceOverride: boolean
+): LocalizedText {
+  const pick = (k: keyof LocalizedText, fb: string) =>
+    forceOverride ? invValues?.[k] || raw[k] || fb : raw[k] || invValues?.[k] || fb;
+  const baseEn = pick("en", raw.ar || "");
+  return {
+    ar: pick("ar", baseEn),
+    en: baseEn,
+    it: pick("it", baseEn),
+    es: pick("es", baseEn),
+    fr: pick("fr", baseEn),
+    de: pick("de", baseEn),
+    ru: pick("ru", baseEn),
+    zh: pick("zh", baseEn),
+    ja: pick("ja", baseEn),
+  };
+}
+
 function mapRoomRow(row: RoomRow, images: RoomImage[]): RoomType {
   const emptyLoc: LocalizedText = { ar: "", en: "", it: "", es: "" };
   const invMatch = HOTEL_UNIT_DISTRIBUTION.find((u) => u.dbRoomSlug === row.slug);
+  const isSingleStandardized = row.slug === "single-room";
   const rawNames = parseJson<LocalizedText>(row.names_json, emptyLoc);
   const rawShort = parseJson<LocalizedText>(row.short_descriptions_json, emptyLoc);
   const rawDesc = parseJson<LocalizedText>(row.descriptions_json, emptyLoc);
@@ -64,26 +86,10 @@ function mapRoomRow(row: RoomRow, images: RoomImage[]): RoomType {
     maxOccupancy: Number(row.max_occupancy),
     allowCoupleSharedBed: Boolean(row.allow_couple_shared_bed),
     sizeSqm: row.size_sqm !== null ? Number(row.size_sqm) : null,
-    names: {
-      ...rawNames,
-      it: rawNames.it || invMatch?.names.it || rawNames.en,
-      es: rawNames.es || invMatch?.names.es || rawNames.en,
-    },
-    shortDescriptions: {
-      ...rawShort,
-      it: rawShort.it || invMatch?.descriptions.it || rawShort.en,
-      es: rawShort.es || invMatch?.descriptions.es || rawShort.en,
-    },
-    descriptions: {
-      ...rawDesc,
-      it: rawDesc.it || invMatch?.descriptions.it || rawDesc.en,
-      es: rawDesc.es || invMatch?.descriptions.es || rawDesc.en,
-    },
-    bedConfigs: {
-      ...rawBeds,
-      it: rawBeds.it || invMatch?.bedSummary.it || rawBeds.en,
-      es: rawBeds.es || invMatch?.bedSummary.es || rawBeds.en,
-    },
+    names: mergeRoomLocaleField(rawNames, invMatch?.names, isSingleStandardized),
+    shortDescriptions: mergeRoomLocaleField(rawShort, invMatch?.descriptions, isSingleStandardized),
+    descriptions: mergeRoomLocaleField(rawDesc, invMatch?.descriptions, isSingleStandardized),
+    bedConfigs: mergeRoomLocaleField(rawBeds, invMatch?.bedSummary, isSingleStandardized),
     facilities: parseJson<string[]>(row.facilities_json, []),
     defaultPriceEgp: Number(row.default_price_egp),
     defaultPriceUsd: Number(row.default_price_usd),

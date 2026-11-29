@@ -1,16 +1,33 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Globe, Menu, Phone, X } from "lucide-react";
-import { LOCALE_LABELS } from "@/config/hotel";
+import { Check, ChevronDown, Globe, Instagram, Menu, Phone, X } from "lucide-react";
+import { LOCALE_LABELS, OFFICIAL_SOCIAL_LINKS } from "@/config/hotel";
 import type { TranslationBundle } from "@/features/localization/dictionary";
+import { getHomeCopy } from "@/features/localization/home-copy";
 import {
   SUPPORTED_LOCALES,
   type HotelProfileSettings,
   type Locale,
 } from "@/types/hotel";
+
+function FacebookMiniIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
+      <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+    </svg>
+  );
+}
+
+function TikTokMiniIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.81a8.18 8.18 0 0 0 4.76 1.52V6.88a4.84 4.84 0 0 1-1-.19z" />
+    </svg>
+  );
+}
 
 export function SiteHeader({
   locale,
@@ -22,32 +39,38 @@ export function SiteHeader({
   profile: HotelProfileSettings;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [switching, setSwitching] = useState(false);
+  const langMenuRef = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname();
   const router = useRouter();
 
   const isAdminRoute = pathname?.startsWith("/admin");
 
-  const stayPolicyLabel =
-    locale === "ar"
-      ? "نظام التسكين"
-      : locale === "it"
-        ? "Regole Soggiorno"
-        : locale === "es"
-          ? "Normas de Estancia"
-          : "Stay Policies";
+  useEffect(() => {
+    function handleOutsideClick(e: MouseEvent) {
+      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
+
+  const homeCopy = getHomeCopy(locale);
 
   const navLinks = [
     { href: "/", label: t.nav.home },
     { href: "/#about", label: t.nav.about },
     { href: "/rooms", label: t.nav.rooms },
-    { href: "/#stay-policies", label: stayPolicyLabel },
+    { href: "/#stay-policies", label: homeCopy.stayPolicyLabel },
     { href: "/gallery", label: t.nav.gallery },
     { href: "/#location", label: t.nav.location },
     { href: "/contact", label: t.nav.contact },
   ];
 
   async function handleLocaleChange(nextLocale: Locale) {
+    setLangMenuOpen(false);
     if (nextLocale === locale) return;
     setSwitching(true);
     try {
@@ -66,6 +89,8 @@ export function SiteHeader({
     return null;
   }
 
+  const activeLocaleMeta = LOCALE_LABELS[locale];
+
   return (
     <header className="sticky top-0 z-40 border-b border-gold-300/60 bg-white/95 backdrop-blur-md shadow-sm">
       {profile.promotionActive && profile.promotionBanner?.[locale] && (
@@ -74,16 +99,16 @@ export function SiteHeader({
         </div>
       )}
 
-      <div className="container-hotel flex min-h-[4.5rem] items-center justify-between gap-2 sm:gap-4 py-2">
+      <div className="container-hotel flex min-h-[4.5rem] items-center justify-between gap-2 sm:gap-3 py-2">
         <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink">
           <img
             src="/images/logo.png"
             alt="KEYLANY HOTEL ASWAN Logo"
             data-testid="site-header-logo"
-            className="h-12 sm:h-14 w-auto object-contain rounded-lg shrink-0"
+            className="h-11 sm:h-13 w-auto object-contain rounded-lg shrink-0"
           />
           <div className="leading-tight min-w-0">
-            <span className="block truncate font-serif text-xs sm:text-base font-bold tracking-wide text-navy-900">
+            <span className="block truncate font-serif text-xs sm:text-sm xl:text-base font-bold tracking-wide text-navy-900">
               KEYLANY HOTEL ASWAN
             </span>
             {locale === "ar" && (
@@ -96,7 +121,7 @@ export function SiteHeader({
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden xl:flex items-center gap-4 2xl:gap-5"
+          className="hidden xl:flex items-center gap-3.5 2xl:gap-5"
         >
           {navLinks.map((item) => {
             const active =
@@ -119,27 +144,97 @@ export function SiteHeader({
           })}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
-          {/* International 4-Language Selector (AR, EN, IT, ES) */}
-          <div className="hidden sm:flex items-center gap-1 rounded-xl border border-sand-200 bg-sand-50 px-2.5 py-1.5">
-            <Globe className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
-            <label htmlFor="header-lang" className="sr-only">
-              Language
-            </label>
-            <select
-              id="header-lang"
-              data-testid="language-selector"
-              value={locale}
-              disabled={switching}
-              onChange={(e) => handleLocaleChange(e.target.value as Locale)}
-              className="bg-transparent text-xs font-bold text-navy-900 focus:outline-none cursor-pointer"
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Official Social Quick Icons */}
+          <div className="hidden lg:flex items-center gap-1 border-e border-sand-200 pe-2">
+            <a
+              href={OFFICIAL_SOCIAL_LINKS.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook Official"
+              className="rounded-lg p-1.5 text-navy-800/80 transition hover:bg-sand-100 hover:text-[#1877F2]"
             >
-              {SUPPORTED_LOCALES.map((code) => (
-                <option key={code} value={code}>
-                  {LOCALE_LABELS[code].flag} {LOCALE_LABELS[code].shortLabel} · {LOCALE_LABELS[code].nativeName}
-                </option>
-              ))}
-            </select>
+              <FacebookMiniIcon />
+            </a>
+            <a
+              href={OFFICIAL_SOCIAL_LINKS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram Official"
+              className="rounded-lg p-1.5 text-navy-800/80 transition hover:bg-sand-100 hover:text-rose-600"
+            >
+              <Instagram className="h-4 w-4" />
+            </a>
+            <a
+              href={OFFICIAL_SOCIAL_LINKS.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok Official"
+              className="rounded-lg p-1.5 text-navy-800/80 transition hover:bg-sand-100 hover:text-navy-900"
+            >
+              <TikTokMiniIcon />
+            </a>
+          </div>
+
+          {/* 9-Language International Popover Selector */}
+          <div ref={langMenuRef} className="relative hidden sm:block">
+            <button
+              type="button"
+              data-testid="language-selector"
+              disabled={switching}
+              aria-expanded={langMenuOpen}
+              onClick={() => setLangMenuOpen((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-sand-200 bg-sand-50 px-2.5 py-1.5 text-xs font-bold text-navy-900 transition hover:border-gold-400 hover:bg-gold-50"
+            >
+              <Globe className="h-3.5 w-3.5 text-gold-600 shrink-0" />
+              <span>
+                {activeLocaleMeta.flag} {activeLocaleMeta.shortLabel}
+              </span>
+              <ChevronDown className="h-3 w-3 text-slate-500" />
+            </button>
+
+            {langMenuOpen && (
+              <div
+                data-testid="language-dropdown-menu"
+                className="animate-modal-enter absolute end-0 top-full mt-2 w-72 rounded-2xl border border-gold-300/60 bg-white p-2.5 shadow-2xl z-50"
+              >
+                <div className="mb-1.5 px-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  9 Global Languages
+                </div>
+                <div className="grid grid-cols-1 gap-1">
+                  {SUPPORTED_LOCALES.map((code) => {
+                    const meta = LOCALE_LABELS[code];
+                    const selected = code === locale;
+                    return (
+                      <button
+                        key={code}
+                        type="button"
+                        data-testid={`lang-option-${code}`}
+                        onClick={() => handleLocaleChange(code)}
+                        className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition ${
+                          selected
+                            ? "bg-navy-900 text-white"
+                            : "text-navy-900 hover:bg-sand-50"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <span>{meta.flag}</span>
+                          <span>{meta.nativeName}</span>
+                          <span
+                            className={`text-[10px] uppercase ${
+                              selected ? "text-gold-300" : "text-slate-400"
+                            }`}
+                          >
+                            {meta.shortLabel}
+                          </span>
+                        </span>
+                        {selected && <Check className="h-3.5 w-3.5 text-gold-400" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
 
           <a
@@ -153,7 +248,7 @@ export function SiteHeader({
           <Link
             href="/booking"
             data-testid="navbar-book-now"
-            className="btn-gold whitespace-nowrap !px-4 sm:!px-6 !py-2.5 !text-xs sm:!text-sm !font-extrabold shadow-md hover:scale-105"
+            className="btn-gold whitespace-nowrap !px-3.5 sm:!px-5 !py-2.5 !text-xs sm:!text-sm !font-extrabold shadow-md hover:scale-105"
           >
             {t.nav.bookNow}
           </Link>
@@ -172,14 +267,15 @@ export function SiteHeader({
       <div className="nubian-frieze" aria-hidden="true" />
       {mobileOpen && (
         <div className="xl:hidden animate-modal-enter border-t border-sand-200 bg-white px-4 py-4 shadow-lg">
-          <div className="mb-4 flex flex-wrap gap-1.5">
+          <div className="mb-3 grid grid-cols-3 gap-1.5">
             {SUPPORTED_LOCALES.map((code) => (
               <button
                 key={code}
                 type="button"
+                data-testid={`mobile-lang-${code}`}
                 disabled={switching}
                 onClick={() => handleLocaleChange(code)}
-                className={`rounded-lg px-2.5 py-1.5 text-xs font-bold border transition ${
+                className={`rounded-lg px-2 py-1.5 text-[11px] font-bold border transition truncate ${
                   locale === code
                     ? "border-navy-900 bg-navy-900 text-white"
                     : "border-sand-200 bg-sand-50 text-navy-900 hover:border-gold-400"
@@ -189,18 +285,55 @@ export function SiteHeader({
               </button>
             ))}
           </div>
+
           <nav className="grid gap-1">
-            {[...navLinks, { href: "/faq", label: t.nav.faq }].map((item) => (
+            {[...navLinks, { href: "/#social", label: homeCopy.anchors.social }, { href: "/faq", label: t.nav.faq }].map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-semibold text-navy-900 hover:bg-sand-50"
+                className="rounded-xl px-3 py-2 text-sm font-semibold text-navy-900 hover:bg-sand-50"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
+
+          <div className="mt-3 pt-3 border-t border-sand-200 flex items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2">
+              <a
+                href={OFFICIAL_SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg bg-sand-50 px-2.5 py-1.5 font-semibold text-[#1877F2]"
+              >
+                Facebook
+              </a>
+              <a
+                href={OFFICIAL_SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg bg-sand-50 px-2.5 py-1.5 font-semibold text-rose-600"
+              >
+                Instagram
+              </a>
+              <a
+                href={OFFICIAL_SOCIAL_LINKS.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg bg-sand-50 px-2.5 py-1.5 font-semibold text-navy-900"
+              >
+                TikTok
+              </a>
+            </div>
+            <Link
+              href="/booking"
+              onClick={() => setMobileOpen(false)}
+              className="btn-gold !px-4 !py-2 !text-xs font-extrabold"
+            >
+              {t.nav.bookNow}
+            </Link>
+          </div>
         </div>
       )}
     </header>
