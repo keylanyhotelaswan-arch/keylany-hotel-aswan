@@ -47,13 +47,20 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     keywords: [
       "Keylany Hotel Aswan",
+      "Keylany Hotel Location",
       "Hotel in Aswan Downtown",
-      "Hotels in Aswan Egypt",
-      "Downtown Aswan Accommodation",
-      "Family Hotel in Aswan",
-      "Budget Hotel in Aswan",
+      "Hotel Near Aswan Tourist Market",
+      "Hotel Near Nile Corniche Aswan",
+      "Hotel Near Aswan Train Station",
+      "Hotel Near Aswan International Airport",
+      "Things to Do in Aswan",
+      "Best Attractions in Aswan Egypt",
+      "Hotels Near Philae Temple",
+      "Abu Simbel Trips from Aswan",
       "فندق الكيلاني أسوان",
-      "فنادق وسط البلد أسوان",
+      "فندق في وسط البلد أسوان",
+      "فنادق قريبة من السوق السياحي بأسوان",
+      "فنادق قريبة من كورنيش النيل",
     ],
     openGraph: {
       type: "website",
@@ -64,6 +71,18 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     alternates: {
       canonical: "/",
+      languages: {
+        "x-default": siteUrl,
+        ar: siteUrl,
+        en: siteUrl,
+        it: siteUrl,
+        es: siteUrl,
+        fr: siteUrl,
+        de: siteUrl,
+        ru: siteUrl,
+        zh: siteUrl,
+        ja: siteUrl,
+      },
     },
   };
 }
@@ -100,10 +119,16 @@ export default async function RootLayout({
     sameAs: analytics.gbpUrl ? [analytics.gbpUrl] : undefined,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "25 El Keylany Street, New Street, Downtown",
+      streetAddress:
+        "Al-Share' Al-Jadeed, 25 El Keylany Street, opposite Al-Manahry Pharmacy, Downtown",
       addressLocality: "Aswan",
       addressRegion: "Aswan Governorate",
       addressCountry: "EG",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: profile.latitude ?? 24.0888,
+      longitude: profile.longitude ?? 32.8998,
     },
     hasMap: profile.mapsUrl,
     amenityFeature: [

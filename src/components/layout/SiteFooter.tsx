@@ -1,7 +1,12 @@
-import React from "react";
+﻿import React from "react";
 import Link from "next/link";
-import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from "lucide-react";
-import { OFFICIAL_LANDLINE, OFFICIAL_SOCIAL_LINKS } from "@/config/hotel";
+import { Clock, ExternalLink, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import {
+  OFFICIAL_HOTEL_MAPS_URL,
+  OFFICIAL_LANDLINE,
+  OFFICIAL_SOCIAL_LINKS,
+} from "@/config/hotel";
+import { getLocationPortalCopy } from "@/features/attractions/location-i18n";
 import type { TranslationBundle } from "@/features/localization/dictionary";
 import { getHomeCopy } from "@/features/localization/home-copy";
 import type { HotelProfileSettings, Locale } from "@/types/hotel";
@@ -17,7 +22,9 @@ export function SiteFooter({
 }) {
   const address = locale === "ar" ? profile.addressAr : profile.addressEn;
   const homeCopy = getHomeCopy(locale);
+  const locCopy = getLocationPortalCopy(locale);
   const landline = profile.landline || OFFICIAL_LANDLINE;
+  const mapsUrl = profile.mapsUrl || OFFICIAL_HOTEL_MAPS_URL;
 
   return (
     <footer className="border-t border-gold-500/40 bg-navy-900 text-sand-100">
@@ -71,6 +78,16 @@ export function SiteFooter({
               </Link>
             </li>
             <li>
+              <Link href="/#services" className="hover:text-gold-300 transition">
+                {t.nav.services}
+              </Link>
+            </li>
+            <li>
+              <Link href="/tours" className="hover:text-gold-300 transition">
+                {t.nav.tours}
+              </Link>
+            </li>
+            <li>
               <Link href="/gallery" className="hover:text-gold-300 transition">
                 {t.nav.gallery}
               </Link>
@@ -88,6 +105,16 @@ export function SiteFooter({
             <li>
               <Link href="/#location" className="hover:text-gold-300 transition">
                 {t.nav.location}
+              </Link>
+            </li>
+            <li>
+              <Link href="/explore" className="hover:text-gold-300 transition">
+                {locCopy.allCategories}
+              </Link>
+            </li>
+            <li>
+              <Link href="/tours" className="hover:text-gold-300 transition">
+                {t.tours.title}
               </Link>
             </li>
             <li>
@@ -156,12 +183,15 @@ export function SiteFooter({
             </li>
             <li>
               <a
-                href={profile.mapsUrl}
+                href={mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-300 underline underline-offset-4 hover:text-gold-200"
+                data-testid="footer-google-maps-cta"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#C59B27] px-3.5 py-2.5 text-xs font-extrabold text-[#0F2942] shadow-md transition hover:bg-gold-400"
               >
-                {t.home.openMaps}
+                <Navigation className="h-3.5 w-3.5 shrink-0" />
+                <span>{locCopy.mapsSpotlightCtaAr}</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
               </a>
             </li>
           </ul>

@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
+import { listAttractions } from "@/features/attractions/service";
 import { listRooms } from "@/features/rooms/service";
+import { listTours } from "@/features/tours/service";
 
 export const dynamic = "force-dynamic";
 
@@ -13,12 +15,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/gallery",
     "/services",
     "/location",
+    "/explore",
+    "/tours",
     "/contact",
     "/booking",
     "/faq",
   ];
 
-  const rooms = await listRooms(true).catch(() => []);
+  const [rooms, attractions, tours] = await Promise.all([
+    listRooms(true).catch(() => []),
+    listAttractions({ activeOnly: true }).catch(() => []),
+    listTours(true).catch(() => []),
+  ]);
   const now = new Date();
 
   return [
@@ -37,6 +45,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .filter((img) => !img.isPlaceholder && img.imageUrl.startsWith("/"))
         .slice(0, 5)
         .map((img) => `${siteUrl}${img.imageUrl}`),
+    })),
+    ...attractions.map((attr) => ({
+      url: `${siteUrl}/explore/${attr.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.75,
+      images: attr.imageUrl.startsWith("/") ? [`${siteUrl}${attr.imageUrl}`] : undefined,
+    })),
+    ...tours.map((tour) => ({
+      url: `${siteUrl}/tours/${tour.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
     })),
   ];
 }

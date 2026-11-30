@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import {
   BedDouble,
@@ -14,14 +14,18 @@ import {
   Wifi,
 } from "lucide-react";
 import { AccommodationSuiteSection } from "@/components/hotel/AccommodationSuiteSection";
+import { AswanToursShowcaseSection } from "@/components/hotel/AswanToursShowcaseSection";
+import { FinalBookingCtaSection } from "@/components/hotel/FinalBookingCtaSection";
 import { GuestReviewsSection } from "@/components/hotel/GuestReviewsSection";
+import { HotelServicesSection } from "@/components/hotel/HotelServicesSection";
+import { LocationPortalSection } from "@/components/hotel/LocationPortalSection";
 import { SocialHubSection } from "@/components/hotel/SocialHubSection";
 import { VideoHeroSection } from "@/components/hotel/VideoHeroSection";
+import { WhyChooseUsSection } from "@/components/hotel/WhyChooseUsSection";
 import { AuthenticHotelImage, ScrollReveal } from "@/components/ui/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/primitives";
 import {
   OFFICIAL_BOOKING_COM_URL,
-  OFFICIAL_LANDLINE,
   VERIFIED_FACILITY_KEYS,
 } from "@/config/hotel";
 import {
@@ -30,6 +34,7 @@ import {
 } from "@/features/admin/cms-service";
 import { getHotelProfile } from "@/features/admin/content-service";
 import { getSeoOverride, listGuestReviews } from "@/features/admin/seo-service";
+import { listAttractions } from "@/features/attractions/service";
 import { buildRoomInquiryWhatsAppUrl } from "@/features/booking/whatsapp";
 import {
   formatMoney,
@@ -45,6 +50,7 @@ import { isLargeBedRoom } from "@/features/pricing/calculator";
 import { getLargeBedUiText } from "@/features/pricing/large-bed-copy";
 import { formatRoomCapacityLabel } from "@/features/rooms/capacity-display";
 import { listRooms } from "@/features/rooms/service";
+import { listTours } from "@/features/tours/service";
 import { getCurrentStaff } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -74,13 +80,15 @@ export default async function HomePage({
   searchParams?: Promise<{ previewVersion?: string }>;
 }) {
   const params = searchParams ? await searchParams : {};
-  const [locale, profile, rooms, publishedCms, reviews, staff] =
+  const [locale, profile, rooms, publishedCms, reviews, attractions, tours, staff] =
     await Promise.all([
       getServerLocale(),
       getHotelProfile(),
       listRooms(true),
       getPublishedSiteContent(),
       listGuestReviews(true).catch(() => []),
+      listAttractions({ activeOnly: true }).catch(() => []),
+      listTours(true).catch(() => []),
       params?.previewVersion ? getCurrentStaff() : Promise.resolve(null),
     ]);
 
@@ -97,11 +105,37 @@ export default async function HomePage({
   const t = getTranslations(locale);
   const about = getHomeCopy(locale);
   const roomCta = getUiCopy(locale).roomCta;
-  const address = locale === "ar" ? profile.addressAr : profile.addressEn;
-  const landline = profile.landline || OFFICIAL_LANDLINE;
+
+  const attractionListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Best Attractions in Aswan Near Keylany Hotel",
+    itemListElement: attractions
+      .filter((a) => a.showInAttractions)
+      .slice(0, 15)
+      .map((a, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "TouristAttraction",
+          name: pickLocalized(a.names, locale),
+          description: pickLocalized(a.shortDescriptions, locale),
+          url: `/explore/${a.slug}`,
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: a.latitude,
+            longitude: a.longitude,
+          },
+        },
+      })),
+  };
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(attractionListJsonLd) }}
+      />
       {isPreview && (
         <div className="bg-amber-100 border-b border-amber-300 px-4 py-2 text-center text-xs font-semibold text-amber-900">
           Visual CMS Draft Preview Mode — Only visible to signed-in staff before publishing.
@@ -138,22 +172,34 @@ export default async function HomePage({
             {about.anchors.rooms}
           </a>
           <a
-            href="#stay-policies"
+            href="#why-choose-us"
             className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-50"
           >
-            {about.anchors.policies}
+            {locale === "ar" ? "لماذا تختارنا" : "Why Choose Us"}
           </a>
           <a
-            href="#social"
+            href="#services"
             className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-50"
           >
-            {about.anchors.social}
+            {locale === "ar" ? "الخدمات والمرافق" : "Services"}
+          </a>
+          <a
+            href="#tours"
+            className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-50"
+          >
+            {locale === "ar" ? "الرحلات السياحية" : "Aswan Tours"}
           </a>
           <a
             href="#location"
             className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-50"
           >
             {about.anchors.location}
+          </a>
+          <a
+            href="#stay-policies"
+            className="rounded-full border border-sand-200 bg-sand-50 px-4 py-1.5 text-navy-900 transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-50"
+          >
+            {about.anchors.policies}
           </a>
         </div>
       </nav>
@@ -447,68 +493,29 @@ export default async function HomePage({
       {/* Official Social Media Hub & Direct Booking Showcase (#social) */}
       <SocialHubSection locale={locale} />
 
-      {/* 5. Location Showcase (#location) */}
-      <section id="location" className="section-padding bg-white border-t border-sand-200">
-        <div className="container-hotel grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-4 lg:col-span-7">
-            <SectionHeading
-              eyebrow={t.nav.location}
-              title={t.home.locationTitle}
-              subtitle={address}
-            />
-            <div className="flex flex-wrap gap-3 pt-2">
-              <a
-                href={profile.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-              >
-                <MapPin className="h-4 w-4" />
-                {t.home.openMaps}
-              </a>
-              <Link href="/location" className="btn-outline">
-                {t.nav.location}
-              </Link>
-            </div>
-          </div>
-          <div className="card-hotel p-6 space-y-3 lg:col-span-5">
-            <h3 className="font-serif text-xl font-semibold text-navy-900">
-              {profile.name}
-            </h3>
-            <p className="text-sm text-charcoal-700">{about.locationValue}</p>
-            <div className="border-t border-sand-200 pt-3 text-sm space-y-1.5">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <span className="inline-flex items-center gap-1.5">
-                  <Phone className="h-3.5 w-3.5 text-gold-600" />
-                  <span className="text-slate-500">{about.mobileLabel}: </span>
-                  <a
-                    href={`tel:${profile.phone.replace(/\s+/g, "")}`}
-                    dir="ltr"
-                    className="font-semibold text-navy-900"
-                  >
-                    {profile.phone}
-                  </a>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Phone className="h-3.5 w-3.5 text-gold-600" />
-                  <span className="text-slate-500">{about.landlineLabel}: </span>
-                  <a
-                    href={`tel:${landline}`}
-                    dir="ltr"
-                    className="font-semibold text-navy-900"
-                  >
-                    {landline}
-                  </a>
-                </span>
-              </div>
-              <div className="text-xs text-charcoal-700" dir="ltr">
-                {t.common.checkIn}: <strong>{profile.checkIn}</strong> · {t.common.checkOut}:{" "}
-                <strong>{profile.checkOut}</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Why Choose Keylany Hotel (#why-choose-us) */}
+      <WhyChooseUsSection locale={locale} />
+
+      {/* Hotel Services & Amenities (#services) */}
+      <HotelServicesSection locale={locale} />
+
+      {/* Aswan Tours & Excursions Showcase (#tours) */}
+      <AswanToursShowcaseSection
+        tours={tours}
+        locale={locale}
+        whatsappNumber={profile.whatsappNumber}
+      />
+
+      {/* 5. Geo-Location Portal, Google Maps Spotlight, Nearby Distances & Interactive Aswan Map (#location) */}
+      <LocationPortalSection
+        locale={locale}
+        profile={profile}
+        attractions={attractions}
+        tours={tours}
+      />
+
+      {/* 6. Final High-Converting Hospitality Booking CTA */}
+      <FinalBookingCtaSection locale={locale} profile={profile} />
     </div>
   );
 }

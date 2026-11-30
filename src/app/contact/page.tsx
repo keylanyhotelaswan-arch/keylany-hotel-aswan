@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ContactFormClient } from "@/components/hotel/ContactFormClient";
+import { GoogleMapsSpotlight } from "@/components/hotel/GoogleMapsSpotlight";
 import { SectionHeading } from "@/components/ui/primitives";
 import { getHotelProfile } from "@/features/admin/content-service";
 import { getServerLocale, getTranslations } from "@/features/localization/server";
@@ -86,6 +87,8 @@ export default async function ContactPage() {
                 </div>
               </div>
             </div>
+
+            <GoogleMapsSpotlight locale={locale} profile={profile} compact />
           </div>
 
           <div className="lg:col-span-7">

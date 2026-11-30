@@ -1,4 +1,4 @@
-import { ES_TRANSLATIONS, IT_TRANSLATIONS } from "./european-locales";
+﻿import { ES_TRANSLATIONS, IT_TRANSLATIONS } from "./european-locales";
 import {
   DE_TRANSLATIONS,
   FR_TRANSLATIONS,
@@ -193,11 +193,11 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     hero: {
       eyebrow: "وسط البلد • أسوان، مصر",
-      title: "أكثر من إقامة.. بداية حكاية في أسوان",
+      title: "اكتشف أسوان... واستمتع بإقامة تستحقها",
       subtitle:
-        "استمتع بإقامة استثنائية في غرف مكيفة وعصرية بحمامات خاصة، مع خدمة استقبال تعمل على مدار 24 ساعة لراحتك، وعلى بُعد خطوات معدودة من كورنيش النيل، معالم وسط البلد، ومحطة قطار أسوان.",
-      ctaPrimary: "احجز الآن",
-      ctaSecondary: "استكشف الغرف والأسعار",
+        "في قلب مدينة أسوان، يقدم لك فندق الكيلاني إقامة تجمع بين الراحة وكرم الضيافة والموقع المميز، لتكون قريباً من السوق السياحي وكورنيش النيل وأهم معالم المدينة.",
+      ctaPrimary: "احجز إقامتك الآن",
+      ctaSecondary: "اكتشف الغرف والأجنحة",
       placeholderNotice:
         "صور حقيقية 100% لغرف ومرافق فندق الكيلاني بأسوان.",
     },

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -63,9 +63,10 @@ export function SiteHeader({
     { href: "/", label: t.nav.home },
     { href: "/#about", label: t.nav.about },
     { href: "/rooms", label: t.nav.rooms },
-    { href: "/#stay-policies", label: homeCopy.stayPolicyLabel },
-    { href: "/gallery", label: t.nav.gallery },
+    { href: "/#services", label: t.nav.services },
+    { href: "/tours", label: t.nav.tours },
     { href: "/#location", label: t.nav.location },
+    { href: "/gallery", label: t.nav.gallery },
     { href: "/contact", label: t.nav.contact },
   ];
 

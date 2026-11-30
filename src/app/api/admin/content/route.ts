@@ -42,6 +42,8 @@ export async function PUT(request: Request) {
         whatsappNumber: z.string().min(6),
         whatsappUrl: z.string().url(),
         mapsUrl: z.string().url(),
+        latitude: z.number().min(-90).max(90).optional(),
+        longitude: z.number().min(-180).max(180).optional(),
         addressEn: z.string().min(5),
         addressAr: z.string().min(5),
         checkIn: z.string().min(2),
@@ -51,10 +53,14 @@ export async function PUT(request: Request) {
         promotionBanner: locSchema.optional(),
         facebookUrl: z.string().optional(),
         instagramUrl: z.string().optional(),
+        tiktokUrl: z.string().optional(),
+        bookingComUrl: z.string().optional(),
+        landline: z.string().optional(),
       })
       .parse(await request.json());
 
-    await saveHotelProfile(body, staff.id);
+    const current = await getHotelProfile();
+    await saveHotelProfile({ ...current, ...body }, staff.id);
     const db = await getDb();
     await recordAuditLog(db, staff, "settings.update", "site_settings", "hotel_profile");
     return jsonOk({ updated: true });

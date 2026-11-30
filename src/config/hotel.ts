@@ -12,6 +12,11 @@ export const OFFICIAL_SOCIAL_LINKS = {
 } as const;
 
 export const OFFICIAL_LANDLINE = "0972449300";
+export const OFFICIAL_HOTEL_MAPS_URL = "https://maps.app.goo.gl/xn8ffyFWcqvCG46H9";
+export const OFFICIAL_HOTEL_COORDS = {
+  lat: 24.0888,
+  lng: 32.8998,
+} as const;
 
 export const DEFAULT_HOTEL_PROFILE: HotelProfileSettings = {
   name: "KEYLANY HOTEL ASWAN",
@@ -24,7 +29,9 @@ export const DEFAULT_HOTEL_PROFILE: HotelProfileSettings = {
   instagramUrl: OFFICIAL_SOCIAL_LINKS.instagram,
   tiktokUrl: OFFICIAL_SOCIAL_LINKS.tiktok,
   bookingComUrl: OFFICIAL_BOOKING_COM_URL,
-  mapsUrl: "https://maps.app.goo.gl/xn8ffyFWcqvCG46H9",
+  mapsUrl: OFFICIAL_HOTEL_MAPS_URL,
+  latitude: OFFICIAL_HOTEL_COORDS.lat,
+  longitude: OFFICIAL_HOTEL_COORDS.lng,
   addressEn:
     "25 El Keylany Street (Al-Share' Al-Jadeed), opposite Al-Manahry Pharmacy, Downtown Aswan, Egypt.",
   addressAr:

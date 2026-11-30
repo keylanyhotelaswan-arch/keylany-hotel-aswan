@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Building2, Clock, MapPin, ShieldCheck } from "lucide-react";
+import { GoogleMapsSpotlight } from "@/components/hotel/GoogleMapsSpotlight";
 import { SectionHeading } from "@/components/ui/primitives";
 import { getHotelProfile } from "@/features/admin/content-service";
 import { getHomeCopy } from "@/features/localization/home-copy";
@@ -95,6 +96,8 @@ export default async function AboutPage() {
             {locale === "ar" ? profile.addressAr : profile.addressEn}
           </div>
         </div>
+
+        <GoogleMapsSpotlight locale={locale} profile={profile} compact />
       </div>
     </div>
   );

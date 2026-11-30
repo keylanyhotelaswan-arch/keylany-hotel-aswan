@@ -333,6 +333,8 @@ export interface HotelProfileSettings {
   whatsappNumber: string;
   whatsappUrl: string;
   mapsUrl: string;
+  latitude?: number;
+  longitude?: number;
   addressEn: string;
   addressAr: string;
   checkIn: string;
@@ -347,6 +349,39 @@ export interface HotelProfileSettings {
   tiktokUrl?: string;
   bookingComUrl?: string;
   landline?: string;
+}
+
+export type AttractionCategory =
+  | "monuments"
+  | "islands_nature"
+  | "nubian_heritage"
+  | "markets_leisure"
+  | "transport";
+
+export interface AswanAttraction {
+  id: string;
+  slug: string;
+  category: AttractionCategory;
+  showInNearby: boolean;
+  showInAttractions: boolean;
+  names: LocalizedText;
+  shortDescriptions: LocalizedText;
+  descriptions: LocalizedText;
+  altTexts: LocalizedText;
+  distanceLabel: string;
+  distanceKm: number;
+  isIndicative: boolean;
+  walkTime?: LocalizedText | null;
+  driveTime?: LocalizedText | null;
+  transportMode: LocalizedText;
+  latitude: number;
+  longitude: number;
+  mapsUrl: string;
+  imageUrl: string;
+  gallery: string[];
+  linkedTourSlugs: string[];
+  isActive: boolean;
+  sortOrder: number;
 }
 
 export interface AuditLogEntry {
